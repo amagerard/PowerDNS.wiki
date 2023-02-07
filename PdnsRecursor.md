@@ -1,7 +1,7 @@
 [Almalinux](/TemplateVM/wiki/home)  
 ### Almalinux/Powerdns  
 |[1- Reseau](/PowerDNS/wiki/reseau)|[2- Pdns](/PowerDNS/wiki/pdns)|[3- Mariadb](/PowerDNS/wiki/mariadb)|[4- PowerAdmin](/PowerDNS/wiki/poweradmin)|  
-|:---|:---|:---|  
+|:---|:---|:---|:---|  
 |5- PdnsRecursor|[6- Selinux](/PowerDNS/wiki/selinux)|[7- GnomeShell](/PowerDNS/wiki/gnome-shell)||  
   
 ## 5. Pdns-recursor.  
