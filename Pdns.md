@@ -1,4 +1,4 @@
-[Almalinux](./TemplateVM/home)  
+[Almalinux](../TemplateVM/home)  
 ### Almalinux/Powerdns  
 |[1- Reseau](Reseau)|2- Pdns|[3- Mariadb](./Mariadb)|[4- PowerAdmin](./PowerAdmin)|  
 |:---|:---|:---|:---|  
