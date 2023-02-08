@@ -8,7 +8,7 @@
 # 1. Réseau  
   
 ## 1.1 Pré-requis  
-[TemplateVM  est installé.](/TemplateVM/wiki/installation)  
+[TemplateVM  est installé.](../../TemplateVM/wiki/installation)  
 ## 1.2 Précaution  
 Je ne conseille pas d'installer un serveur DNS de test  dans le même Lan  
 que votre entreprise. L'administrateur réseau pourrait ne pas apprécier.  
