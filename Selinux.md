@@ -6,7 +6,7 @@
   
 # 6. Selinux.  
   
-Voir [TemplateVM\selinux](/TemplateVM/wiki/selinux). Chapitre 4.2  
+Voir [TemplateVM/selinux](/TemplateVM/wiki/selinux). Chapitre 4.2  
 Ce que j'ai validé.  
 Il se peut qu'il y en ait d'autres.  
 ```vim  
