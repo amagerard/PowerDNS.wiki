@@ -69,7 +69,7 @@ Créer une règle bidirectionnelle.
 `ufw allow  53/udp`  
 `ufw allow OUT 53/udp`  
 `ufw status verbose`  
- [Information ufw](/TemplateVM/wiki/pare-feu)  
+ [Information ufw](../../TemplateVM/wiki/pare-feu)  
   
   
 Test:  
