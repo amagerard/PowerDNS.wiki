@@ -4,7 +4,7 @@
 |:---|:---|:---|:---|  
 |[5- PdnsRecursor](./PdnsRecursor)|[6- Selinux](./Selinux)|7- GnomeShell||  
 # 7. Gnome-Shell  
-voir  [TemplateVM/Gnome-shell](/TemplateVM/wiki/Gnome-shell)  
+voir  [TemplateVM/Gnome-shell](../../TemplateVM/wiki/Gnome-shell)  
   
 Désinstallation de gnomeshell  
 `dnf groupremove  "Server with GUI"`  
