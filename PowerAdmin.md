@@ -44,7 +44,7 @@ Step2:
 Step3:  
 ```  
        utilisateur : adminpdns  
-       mot de passe : D51mbtft!  
+       mot de passe : 641fqdb4d  
        database : powerdns  
        power admin administrator : D51mbt49!  
 ```  
