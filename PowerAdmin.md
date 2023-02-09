@@ -193,23 +193,3 @@ Création du lien du fichier poweradmin.conf dans le dossier sites-enable.
 `systemctl restart  httpd`  
 `systemctl status   httpd`  
   
-## 4.4 Pdns-recursor.  
-### 4.4.1 Principe.  
-Pdns ne permet pas de faire la redirection pour les autres domaines.  
-J 'utilise pdns-recursor pour faire la redirection.  
-Fonctionnement:  
-Pdns-recursor répond à toutes les demandes dns sur le port 53.  
-Si ces demandes concernent  le domaine ol26modk.com, pdns-recursor  redirige ces demandes sur le port 8669 à destination de pdns.  
-Pour les autres domaines pdns-recursor redirige ces demandes vers un autres serveurs DNS.  
-### 4.4.2 Installation.  
-`dnf install pdns-recursor`  
-`systemctl enable --now pdns-recursor`  
-### 4.4.3 Pdns.  
-Configuration pdns pour ecouter sur le port 8669  
-`vi /etc/pdns/pdns.conf`  
-```  
-# local-address Local IP addresses to which we bind  
-local-address=0.0.0.0  
-# local-port    The port on which we listen  
-local-port=8669  
-```  
