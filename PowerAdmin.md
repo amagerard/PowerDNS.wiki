@@ -7,7 +7,7 @@
 # 4. Poweradmin  
   
 ## 4.1 Php.  
-Php fournit par Almalinux est suffisante.  
+Php fournit par Almalinux est suffisant.  
 Je n'ai pas besoin du dépot de Remi.  
 https://rpms.remirepo.net/enterprise/9/safe/x86_64/repoview/  
 Installation des paquets php.  
