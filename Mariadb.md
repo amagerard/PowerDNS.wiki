@@ -34,7 +34,7 @@ Exemple : création de la base powerdns  et de adminpdns@locahost password: 641f
   
 `mysql -u root -e "grant all privileges on *.* to adminpdns@localhost;"`  
   
-`mysql -u root -e "flush privileges";"`  
+`mysql -u root -e "flush privileges;"`  
   
 ## 3.4 remplir la base powerdns.  
 Attention, veuillez prendre les  tables sur le site :  
