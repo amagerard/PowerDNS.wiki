@@ -28,7 +28,7 @@ Reload privilege tables now? [Y/n] y
   
 ## 3.2 Creation de la base powerdns.  
 Exemple : création de la base powerdns  et de adminpdns@locahost password: 641fqdb4d.  
-`mysql -u root -e "create database powerdns  default character set utf8mb4 collate utf8mb4_bin";`  
+`mysql -u root -e "create database powerdns  default character set utf8mb4 collate utf8mb4_bin;"`  
   
 `mysql -u root -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqdb4d';"`  
   
