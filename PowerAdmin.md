@@ -103,7 +103,7 @@ J'ai besoin de :
 /etc/ssl/certs/dns1.crt (à créer).  
 /etc/ssl/certs/CA.crt  (existe déjà).  
 /etc/ssl/private/dns1.key (à créer).  
-Suivre la procédure [Certificats](/TemplateVM/wiki/Certificats)  
+Suivre la procédure [Certificats](../../TemplateVM/wiki/Certificats)  
 Chapitre 6.3.1  
 ### 4.3.5.2 Module ssl pour apache.  
 `dnf install mod_ssl`  
