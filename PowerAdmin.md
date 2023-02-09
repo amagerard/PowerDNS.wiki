@@ -199,7 +199,7 @@ Pdns ne permet pas de faire la redirection pour les autres domaines.
 J 'utilise pdns-recursor pour faire la redirection.  
 Fonctionnement:  
 Pdns-recursor répond à toutes les demandes dns sur le port 53.  
-Si ces demandes concerne le domaine ol26modk.com, pdns-recursor  redirige ces demandes sur le port 8669 à destination de pdns.  
+Si ces demandes concernent  le domaine ol26modk.com, pdns-recursor  redirige ces demandes sur le port 8669 à destination de pdns.  
 Pour les autres domaines pdns-recursor redirige ces demandes vers un autres serveurs DNS.  
 ### 4.4.2 Installation.  
 `dnf install pdns-recursor`  
