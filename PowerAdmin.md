@@ -156,8 +156,8 @@ Include /etc/httpd/sites-enable
   
         # dossiers ou se trouvent  vos certificats  
         # /etc/ssl liens vers /etc/pki/tls/  
-        SSLCertificateFile   /etc/ssl/certs/DNS1.crt  
-        SSLCertificateKeyFile  /etc/ssl/private/DNS1.key  
+        SSLCertificateFile   /etc/ssl/certs/dns1.crt  
+        SSLCertificateKeyFile  /etc/ssl/private/dns1.key  
         #SSLCertificateChainFile  
         SSLCACertificateFile     /etc/ssl/certs/CA.crt  
   
