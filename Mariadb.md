@@ -30,11 +30,11 @@ Reload privilege tables now? [Y/n] y
 Exemple : création de la base powerdns  et de adminpdns@locahost password: 641fqdb4d.  
 `mysql -u root -e "create database powerdns  default character set utf8mb4 collate utf8mb4_bin";`  
   
-`mysql -u root -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqdb4d'";`  
+`mysql -u root -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqdb4d';"`  
   
-`mysql -u root -e "grant all privileges on *.* to adminpdns@localhost";`  
+`mysql -u root -e "grant all privileges on *.* to adminpdns@localhost;"`  
   
-`mysql -u root -e "flush privileges";`  
+`mysql -u root -e "flush privileges";"`  
   
 ## 3.4 remplir la base powerdns.  
 Attention, veuillez prendre les  tables sur le site :  
