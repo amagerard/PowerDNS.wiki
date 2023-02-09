@@ -11,7 +11,7 @@ Mise à jour mariadb en ajout dans les dépôts.
 `dnf update`  
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
-Securiser MariaDB.  
+Sécuriser MariaDB.  
 Exemple pour  mot de passe root: `XTG56qt50!`  
 `mariadb-secure-installation`  
 ```  
