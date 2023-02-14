@@ -62,11 +62,12 @@ DNS1=1.1.1.1
 #DNS2=  
 DOMAIN="ol26modk.com"  
 ```  
+Ne pas oublier de modifier l’adresse mac de la carte réseau.   
 Réinitialiser la carte reseau.  
 `ifconfig eth0 0.0.0.0`  
 `systemctl restart NetworkManager`  
 `ifconfig`  
   
-Ne pas oublier de modifier l’adresse mac de la carte réseau.  
+ 
 Mise à jour :  
 `dnf  update`  
