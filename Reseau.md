@@ -21,8 +21,10 @@ Domaine: ol26modk.com
 Nom serveur: dns1.ol26modk.com  
   
 `vi /etc/hostname`  
+``` 
 dns1  
-Au prompt vous aurez : <username>@dns1  
+```
+Au prompt vous aurez : `<username>@dns1`  
   
 Ce fichier est consulté avant l ‘accès à l ‘internet  
 `vi /etc/hosts`  
