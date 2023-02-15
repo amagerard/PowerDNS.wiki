@@ -14,7 +14,7 @@ Je ne conseille pas d'installer un serveur DNS de test  dans le même Lan
 que votre entreprise. L'administrateur réseau pourrait ne pas apprécier.  
 J'isole mon DNS de test avec pfsense ou ipfire.  
 ## 1.3 Configuration reseau  
-Exemple:  
+Cette procédure est sur la base de cet exemple.  
 Ip : 192.168.90.41/24  
 Gateway: 192.168.90.254  
 Domaine: ol26modk.com  
