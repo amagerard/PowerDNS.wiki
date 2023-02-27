@@ -1,1 +1,191 @@
-test
+  
+  
+[Almalinux](../../TemplateVM/wiki/home)  
+### Almalinux/Powerdns  
+|[1- Network](./01Network)|[2- Pdns](./02Pdns)|3- Mariadb|[4- PowerAdmin](./04Poweradmin)|  
+|:---|:---|:---|:---|  
+|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|[7- GnomeShell](./07GnomeShell)||  
+  
+# 3. Installation MariaDB.  
+## 3.1 Installation.  
+  
+Mariadb update added to the repositories.  
+`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
+`dnf update`  
+`dnf install MariaDB-server`  
+`systemctl enable --now mariadb`  
+Secure MariaDB.  
+Example for root password: `XTG56AB50!`  
+`mariadb-secure-installation`  
+```  
+Would you like to setup VALIDATE PASSWORD component?  
+other key for No  
+Please set the password for root here.  
+New password:XTG56AB50!  
+Remove anonymous users? [Y/n] y  
+Disallow root login remotely? [Y/n] y  
+Remove test database and access to it? [Y/n] y  
+Reload privilege tables now? [Y/n] y  
+ ... Success!  
+```  
+  
+## 3.2 Create powerdns database.  
+Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d  
+`mysql -u root -e "create database powerdns  default character set utf8mb4 collate utf8mb4_bin;"`  
+  
+`mysql -u root -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
+  
+`mysql -u root -e "grant all privileges on *.* to adminpdns@localhost;"`  
+  
+`mysql -u root -e "flush privileges;"`  
+  
+## 3.4 Populate the powerdns database.  
+Attention, please take the tables from the site:  
+https://doc.powerdns.com/md/authoritative/howtos/  
+The tables below dates of February 6, 2023.  
+Copy and paste.  
+Be careful if there is an error you will have to start all over again.  
+  
+Example: configuring mariadb.  
+Connect to mariadb as a user with sufficient privileges and issue the following commands.  
+`mysql -u root -p`  
+`use powerdns ;`  
+```  
+CREATE TABLE domains (  
+  id                    INT AUTO_INCREMENT,  
+  name                  VARCHAR(255) NOT NULL,  
+  master                VARCHAR(128) DEFAULT NULL,  
+  last_check            INT DEFAULT NULL,  
+  type                  VARCHAR(6) NOT NULL,  
+  notified_serial       INT DEFAULT NULL,  
+  account               VARCHAR(40) DEFAULT NULL,  
+  PRIMARY KEY (id)  
+) Engine=InnoDB;  
+  
+CREATE UNIQUE INDEX name_index ON domains(name);  
+  
+  
+CREATE TABLE records (  
+  id                    BIGINT AUTO_INCREMENT,  
+  domain_id             INT DEFAULT NULL,  
+  name                  VARCHAR(255) DEFAULT NULL,  
+  type                  VARCHAR(10) DEFAULT NULL,  
+  content               VARCHAR(64000) DEFAULT NULL,  
+  ttl                   INT DEFAULT NULL,  
+  prio                  INT DEFAULT NULL,  
+  change_date           INT DEFAULT NULL,  
+  disabled              TINYINT(1) DEFAULT 0,  
+  ordername             VARCHAR(255) BINARY DEFAULT NULL,  
+  auth                  TINYINT(1) DEFAULT 1,  
+  PRIMARY KEY (id)  
+) Engine=InnoDB;  
+  
+CREATE INDEX nametype_index ON records(name,type);  
+CREATE INDEX domain_id ON records(domain_id);  
+CREATE INDEX recordorder ON records (domain_id, ordername);  
+  
+  
+CREATE TABLE supermasters (  
+  ip                    VARCHAR(64) NOT NULL,  
+  nameserver            VARCHAR(255) NOT NULL,  
+  account               VARCHAR(40) NOT NULL,  
+  PRIMARY KEY (ip, nameserver)  
+) Engine=InnoDB;  
+  
+  
+CREATE TABLE comments (  
+  id                    INT AUTO_INCREMENT,  
+  domain_id             INT NOT NULL,  
+  name                  VARCHAR(255) NOT NULL,  
+  type                  VARCHAR(10) NOT NULL,  
+  modified_at           INT NOT NULL,  
+  account               VARCHAR(40) NOT NULL,  
+  comment               VARCHAR(64000) NOT NULL,  
+  PRIMARY KEY (id)  
+) Engine=InnoDB;  
+  
+CREATE INDEX comments_domain_id_idx ON comments (domain_id);  
+CREATE INDEX comments_name_type_idx ON comments (name, type);  
+CREATE INDEX comments_order_idx ON comments (domain_id, modified_at);  
+  
+  
+CREATE TABLE domainmetadata (  
+  id                    INT AUTO_INCREMENT,  
+  domain_id             INT NOT NULL,  
+  kind                  VARCHAR(32),  
+  content               TEXT,  
+  PRIMARY KEY (id)  
+) Engine=InnoDB;  
+  
+CREATE INDEX domainmetadata_idx ON domainmetadata (domain_id, kind);  
+  
+  
+CREATE TABLE cryptokeys (  
+  id                    INT AUTO_INCREMENT,  
+  domain_id             INT NOT NULL,  
+  flags                 INT NOT NULL,  
+  active                BOOL,  
+  content               TEXT,  
+  PRIMARY KEY(id)  
+) Engine=InnoDB;  
+  
+CREATE INDEX domainidindex ON cryptokeys(domain_id);  
+  
+  
+CREATE TABLE tsigkeys (  
+  id                    INT AUTO_INCREMENT,  
+  name                  VARCHAR(255),  
+  algorithm             VARCHAR(50),  
+  secret                VARCHAR(255),  
+  PRIMARY KEY (id)  
+) Engine=InnoDB;  
+  
+CREATE UNIQUE INDEX namealgoindex ON tsigkeys(name, algorithm);  
+```  
+To display all tables.  
+```  
+mysql> show tables;  
++--------------------+  
+| Tables_in_powerdns |  
++--------------------+  
+| comments           |  
+| cryptokeys         |  
+| domainmetadata     |  
+| domains            |  
+| records            |  
+| supermasters       |  
+| tsigkeys           |  
++--------------------+  
+7 rows in set (0.00 sec  
+```  
+## Connect pdns to the powerdns database.  
+`vi /etc/pdns/pdns.conf`  
+Add to end of file.  
+```  
+launch=gmysql  
+#gmysql parameters    
+gmysql-host=127.0.0.1  
+gmysql-port=3306  
+gmysql-dbname=powerdns  
+gmysql-user=adminpdns  
+gmysql-password=641fqAB4d  
+```  
+We now have a database and an empty table.  
+PowerDNS should now be able to launch in monitor mode and  
+display no errors.  
+  
+Stopping the pdns service.  
+`systemctl stop pdns`  
+Start in monitor mode.  
+`/usr/sbin/pdns_server --daemon=no --guardian=no --loglevel=9`  
+```  
+gmysql Connection successful. Connected to database 'powerdns' on '127.0.0.1'  
+```  
+"Normal" start pdns.  
+`systemctl start  pdns`  
+  
+## 3.5 MariadB backup.  
+Save the powerdns database.  
+`mysqldump -u root  -p powerdns   > backup_powerdns.sql`  
+Restore the powerdns database.  
+`mysql -u root -p powerdns < backup_powerdns.sql`  
