@@ -1,1 +1,37 @@
-test
+  
+  
+[Almalinux](../../TemplateVM/wiki/home)  
+### Almalinux/Powerdns  
+|[1- Network](./01Network)|2- Pdns|[3- Mariadb](./03Mariadb)|[4- PowerAdmin](./04Poweradmin)|  
+|:---|:---|:---|:---|  
+|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|[7- GnomeShell](./07GnomeShell)||  
+  
+# 2. Install pdns.  
+`dnf install pdns pdns-backend-mysql`  
+  
+## 2.1 Installation.  
+In my example:  
+Pdns is the dns server that resolves names from the `ol26modk.com` domain .  
+  
+  
+Configure pdns.  
+`vi /etc/pdns/pdns.conf`  
+```  
+local-address=0.0.0.0  
+local-port=53  
+master=yes  
+cache-ttl=300  
+query-cache-ttl=300  
+```  
+`systemctl enable --now pdns`  
+`systemctl status pdns`  
+  
+## 2.2 Checking.  
+Check that:  
+`dnsmasq` and `systemd-resolver` are disabled.  
+Service to disable.May already be done.  
+See the status of all services.  
+`systemctl list-unit-files --type=service`  
+To put a service in disable status.  
+`systemctl disable <service>`  
+  
