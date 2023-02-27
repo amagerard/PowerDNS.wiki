@@ -1,1 +1,197 @@
-test
+  
+  
+[Almalinux](../../TemplateVM/wiki/home)  
+### Almalinux/Powerdns  
+|[1- Network](./01Network)|[2- Pdns](./02Pdns)|[3- Mariadb](./03Mariadb)|4- PowerAdmin|  
+|:---|:---|:---|:---|  
+|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|[7- GnomeShell](./07GnomeShell)||  
+  
+  
+# 4. Poweradmin.  
+  
+## 4.1 Php.  
+Php provided by Almalinux is sufficient.  
+I don't need Remi's deposit.  
+https://rpms.remirepo.net/enterprise/9/safe/x86_64/repoview/  
+Install php packages.  
+`dnf install php-common php-pdo php-cli php-fpm php-mbstring php-opcache php-xml php  php-mysqlnd php-gd php-intl`  
+Start the php-fpm service.  
+`systemctl enable --now   php-fpm`  
+`systemctl status  php-fpm`  
+  
+## 4.2 Apache.  
+`dnf install httpd`  
+`systemctl enable --now   httpd`  
+`systemctl status httpd`  
+  
+## 4.3 Poweradmin.  
+### 4.3.1 Installation.  
+Download the latest version of poweradmin from the site.  
+https://www.poweradmin.org/  
+The version I use is V3-4-2 (December 30, 2022).  
+`cd /opt`  
+`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v3.4.2.tar.gz`  
+`tar xvzf v3.4.2.tar.gz`  
+`cp -R /opt/poweradmin-3.4.2 /var/www/html/`  
+`mv /var/www/html/poweradmin-3.4.2 /var/www/html/poweradmin`  
+`chown -R apache:apache /var/www/html/poweradmin`  
+### 4.3.2 Configuration.  
+Browser: firefox or chromium.  
+`http://localhost/poweradmin/install/`  
+Step1:  
+"I speak French"  
+  
+Step2:  
+"blah blah"  
+  
+Step3:  
+```  
+       utilisateur : adminpdns  
+       mot de passe : 641fqAB4d  
+       database : powerdns  
+       power admin administrator : D51mAB49!  
+```  
+Step4:  
+```  
+       Nom d'utilisateur: teacher  
+       Mot de passe : 0YhklGDvF  
+       Hostmaster : hostmaster@ol26modk.com  
+       Primary server dns1.ol26modk.com  
+ ```  
+  
+Step5:  
+```  
+       msql -u root -p  
+       use powerdns ;  
+       CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF';  
+       GRANT SELECT, INSERT, UPDATE, DELETE  ON powerdns.*  TO 'teacher'@'localhost';  
+       flush privileges;  
+  ```  
+  
+ Step6:  
+ `vi /var/www/html/poweradmin/inc/config.inc.php`  
+```  
+  <?php  
+$db_host = 'localhost';  
+$db_name = 'powerdns';  
+$db_user = 'teacher';  
+$db_pass = '0YhklGDvF';  
+$db_type = 'mysql';  
+  
+$session_key = '#sDjrhCv(D60yAH8^D)w-qc^SqQy)N_GBQ#yhYYj!(JzA-';  
+  
+$iface_lang = 'fr_FR';  
+  
+$dns_hostmaster = 'hostmaster@ol26modk.com';  
+$dns_ns1 = 'dns1.ol26modk.com';  
+$dns_ns2 = '';  
+  
+$ignore_install_dir = true;  
+```  
+`chown apache:apache /var/www/html/poweradmin/inc/config.inc.php`  
+  
+Step 7:  
+`mv /var/www/html/poweradmin/install /var/www/html/poweradmin/backup`  
+  
+  
+## 4.3.4 First session.  
+`http://localhost/poweradmin/`  
+```  
+         Nom d'utilisateur : admin  
+         Mot de passe      : D51mAB49!  
+```  
+## 4.3.5  Apache(s).  
+### 4.3.5.1 Create certificates.  
+I need:  
+/etc/ssl/certs/dns1.crt (to be created).  
+/etc/ssl/certs/CA.crt  (already exists).  
+/etc/ssl/private/dns1.key (to be created).  
+Follow the  [Certificates](../../TemplateVM/wiki/06Certificates)  procedure Chapter 6.3.1.  
+### 4.3.5.2 SSL module for apache.  
+`dnf install mod_ssl`  
+### 4.3.5.3 Configure apache(s).  
+Apache custom reconfiguration.  
+  
+- Site configuration folder.  
+`mkdir /etc/httpd/sites-available`  
+- Folder of sites taken into account by apache.  
+`mkdir /etc/httpd/sites-enable`  
+- Moved the default ssl.conf file.  
+`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
+- Configuring httpd.conf.  
+`vi /etc/httpd/conf/httpd.conf`  
+```  
+#Add after "Listen 80" the line.  
+Listen 443  
+# Add at the end of the file.  
+Include /etc/httpd/sites-enable  
+```  
+### 4.3.5.4 Poweradmin.conf.  
+`vi /etc/httpd/sites-available/poweradmin.conf`  
+```  
+                 ##  Virtualhost listening to port 80  
+       <VirtualHost *:80>  
+                 ## Server name to which the VHOST must answer  
+       ServerName dns1.ol26modk.com  
+                 ## redirection to https  
+       redirect permanent  /  https://dns1.ol26modk.com/  
+       </VirtualHost>  
+  
+       <VirtualHost *:443>  
+                 ## Server name to which the VHOST must answer  
+       ServerName dns1.ol26modk.com  
+                 ## mail du webmaster  
+       ServerAdmin support@ol26modk.com  
+                 ## Site file root  
+       DocumentRoot /var/www/html/  
+                 ## Site launch files  
+       DirectoryIndex index.php index.htm index.html  
+  
+                  # Logs files for Apache  
+       CustomLog "/var/log/httpd/poweradmin-access_log" combined  
+       ErrorLog  "/var/log/httpd/poweradmin-error_log"  
+  
+                  # strongest security  
+       SSLProtocol all -SSLv2 -SSLv3  
+       SSLCipherSuite HIGH:MEDIUM:!aNULL:!MD5:!SEED:!IDEA:!RC4  
+       SSLHonorCipherOrder on  
+  
+                  # files where the certificates are  
+                  # /etc/ssl link to /etc/pki/tls/  
+       SSLCertificateFile   /etc/ssl/certs/dns1.crt  
+       SSLCertificateKeyFile  /etc/ssl/private/dns1.key  
+                  #SSLCertificateChainFile  
+       SSLCACertificateFile     /etc/ssl/certs/CA.crt  
+  
+                 ## Definition of rights on the file  
+       <Directory /var/www/html/poweradmin>  
+                 ## Options chosen  
+       Options +FollowSymLinks -Indexes  -ExecCGI  
+                 ## The none option does not allow htaccess in a site  
+       AllowOverride   all  
+                  ## we allow everyone  
+                  # Require all granted  
+                  ## order for prohibitions, authorizations  
+       Order deny,allow  
+                 ## total prohibition  
+       Deny from all  
+                 ## authorizes everything  
+       Allow from all  
+                 ## Authorizes the Group Apache  
+                 #Allow  from group teacher  
+                 ## authorizes subnets  
+       Require ip  192.168.20.0/29 192.168.80.0/24 192.168.90.0/24  
+                 ## Ensure the upper file safety settings  
+       Satisfy all  
+                 ## Find of rights definitions  
+       </Directory>  
+                 ##End of the definition of VHOST  
+    </VirtualHost>  
+  
+```  
+Create the link of the poweradmin.conf file in the sites-enable folder.  
+`ln -s /etc/httpd/sites-available/poweradmin.conf /etc/httpd/sites-enable/poweradmin.conf`  
+  
+`systemctl restart  httpd`  
+`systemctl status   httpd`  
+  
