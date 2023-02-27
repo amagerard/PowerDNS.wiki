@@ -1,3 +1,2 @@
-Welcome to the PowerDNS wiki!
+Welcome to the PowerDNS wiki.
 
-[test vers TemplateVM/installation ](../../TemplateVM/wiki/home)
