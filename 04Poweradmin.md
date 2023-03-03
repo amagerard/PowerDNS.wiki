@@ -194,7 +194,7 @@ Include /etc/httpd/sites-enabled
     </VirtualHost>  
   
 ```  
-Create the link of the poweradmin.conf file in the sites-enable folder.  
+Create the link of the poweradmin.conf file in the sites-enabled folder.  
 `ln -s /etc/httpd/sites-available/poweradmin.conf /etc/httpd/sites-enabled/poweradmin.conf`  
   
 `systemctl restart  httpd`  
