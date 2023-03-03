@@ -115,7 +115,7 @@ Apache custom reconfiguration.
 - Site configuration folder.  
 `mkdir /etc/httpd/sites-available`  
 - Folder of sites taken into account by apache.  
-`mkdir /etc/httpd/sites-enable`  
+`mkdir /etc/httpd/sites-enabled`  
 - Moved the default ssl.conf file.  
 `mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
 ```
