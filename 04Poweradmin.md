@@ -129,7 +129,7 @@ rm /etc/httpd/conf.d/ssl.conf
 #Add after "Listen 80" the line.  
 Listen 443  
 # Add at the end of the file.  
-Include /etc/httpd/sites-enable  
+Include /etc/httpd/sites-enabled  
 ```  
 ### 4.3.5.4 Poweradmin.conf.  
 `vi /etc/httpd/sites-available/poweradmin.conf`  
@@ -195,7 +195,7 @@ Include /etc/httpd/sites-enable
   
 ```  
 Create the link of the poweradmin.conf file in the sites-enable folder.  
-`ln -s /etc/httpd/sites-available/poweradmin.conf /etc/httpd/sites-enable/poweradmin.conf`  
+`ln -s /etc/httpd/sites-available/poweradmin.conf /etc/httpd/sites-enabled/poweradmin.conf`  
   
 `systemctl restart  httpd`  
 `systemctl status   httpd`  
