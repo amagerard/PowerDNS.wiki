@@ -18,6 +18,7 @@ See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).
 Stop services on startup.  
 `systemctl disable httpd`  
 `systemctl disable mariadb`  
+`systemctl disable php-fpm`  
 `systemctl disable pdns`  
 `systemctl disable pdns-recursor`  
 Check that setroubleshoot is present.  
@@ -51,7 +52,9 @@ Check services.
 `systemctl enable --now mariadb`  
 `systemctl status mariadb`  
 `systemctl enable --now  httpd`  
-`systemctl status httpd`  
+`systemctl status httpd` 
+`systemctl enable --now php-fpm`  
+`systemctl status php-fpm`   
 `systemctl enable --now  pdns`  
 `systemctl status pdns`  
 `systemctl enable --now  pdns-recursor`  
