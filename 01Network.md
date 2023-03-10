@@ -20,8 +20,8 @@ I isolate my VM PowerDns  with pfsense or ipfire.
 This procedure is based on this example.  
 dns1 ip : &nbsp;&nbsp;`192.168.90.41/24`  
 Gateway: `192.168.90.254`  
-Domaine: `ol26modk.com`  
-Nom serveur: `dns1.ol26modk.com`  
+Domain: `ol26modk.com`  
+Server name: `dns1.ol26modk.com`  
   
 `vi /etc/hostname`  
 ```  
