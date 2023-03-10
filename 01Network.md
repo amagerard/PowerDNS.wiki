@@ -23,10 +23,10 @@ as your company. The network administrator might not like it.
 I isolate my VM PowerDns  with pfsense or ipfire.  
 ## 1.3  Network configuration.  
 This procedure is based on this example.  
-dns1 ip : &nbsp;&nbsp;`192.168.90.41/24`  
+Dns1 server ip : &nbsp;&nbsp;`192.168.90.41/24`  
 Gateway: `192.168.90.254`  
 Domain: `ol26modk.com`  
-Server name: `dns1.ol26modk.com`  
+Dns1 Server name: `dns1.ol26modk.com`  
   
 `vi /etc/hostname`  
 ```  
