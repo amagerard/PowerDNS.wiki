@@ -8,7 +8,8 @@
   
 
 
-```  
+``` 
+# 8 Synoptic. 
 |  
                                        | ---- SRVAD  ---- Dc1 ----------192.168.40.41/24  ---- dc1.ol26modk.local  
          |------|          |-------|   | ---- MYSQL  ---- Daloradius -- 192.168.70.41/24  ---- daloradius.ol26modk.com   
@@ -23,7 +24,7 @@
                | ldapradius 2812 |     |                                                  ---- relaysmtp to any  
                | adradius  3812  |     |            ----- Wikijs -----  192.168.60.50/24  ---- wikijs.ol26modk.com  
                |---------------- |     |            ----- Openldap ---  192.168.60.70/24  ---- ldap.ol26modk.com  
-                 Linksys DD-WRT        | ----  DNS  ----- Dns1 -------  192.168.90.41/24  ---- dns1.ol26modk.com  
+                 Linksys DD-WRT        | [---  DNS  ----- Dns1 -------  192.168.90.41/24  ---- dns1.ol26modk.com]   
                                                                                       Redirect to ol26modk.com port 8669  
                                                                                       Redirect to ol26modk.local DC1   
                                                                                       Redirect default  to 1.1.1.1  
