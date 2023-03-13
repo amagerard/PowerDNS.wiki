@@ -7,9 +7,8 @@
 |[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|[7- GnomeShell](./07GnomeShell)|8-Synoptic|    
   
 
-
-``` 
 # 8 Synoptic. 
+``` 
 |  
                                        | ---- SRVAD  ---- Dc1 ----------192.168.40.41/24  ---- dc1.ol26modk.local  
          |------|          |-------|   | ---- MYSQL  ---- Daloradius -- 192.168.70.41/24  ---- daloradius.ol26modk.com   
