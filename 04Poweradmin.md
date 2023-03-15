@@ -121,7 +121,7 @@ Apache custom reconfiguration.
 ```
 Be careful after update httpd.    
 Update httpd restore `/etc/httpd/conf.d/ssl.conf`.    
-rm /etc/httpd/conf.d/ssl.conf  
+`mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl-ori.conf`
 ```  
 - Configuring httpd.conf.  
 `vi /etc/httpd/conf/httpd.conf`  
