@@ -7,9 +7,10 @@
 |[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|7- GnomeShell|[8-Synoptic](./08Synoptic)|  
   
 # 7. Gnome-Shell.  
-See   [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
+If you have set up the Gnome PowerShell graphics interface.  
+See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
   
-Uninstall GnomeShell.  
-`dnf groupremove  "Server with GUI"`  
-Reinstall.  
-`dnf install setroubleshoot wget`  
+- Uninstalling GnomeShell.  
+Restart without the graphical interface.  
+`systemctl set-default multi-user.target`  
+`reboot`  
