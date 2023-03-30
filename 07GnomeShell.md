@@ -14,3 +14,7 @@ See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).
 Restart without the graphical interface.  
 `systemctl set-default multi-user.target`  
 `reboot`  
+  
+`dnf groupremove  "Server with GUI"`  
+- Reinstall the missing packages.  
+`dnf install setroubleshoot wget`   
