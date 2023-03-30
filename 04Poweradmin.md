@@ -106,7 +106,12 @@ I need:
 /etc/ssl/certs/dns1.crt (to be created).  
 /etc/ssl/certs/CA.crt  (already exists).  
 /etc/ssl/private/dns1.key (to be created).  
-Follow the  [Certificates](../../TemplateVM/wiki/06Certificates)  procedure Chapter 6.3.1.  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create dns1.key and dns1.crt.  
+```  
+openssl genrsa  -out /etc/ssl/private/dns1.key 4096  
+openssl req -new  -days 365 -key /etc/ssl/private/dns1.key -out /etc/ssl/certs/dns1.csr  
+openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/dns1.crt -in /etc/ssl/certs/dns1.csr  
+```    
 ### 4.3.5.2 SSL module for apache.  
 `dnf install mod_ssl`  
 ### 4.3.5.3 Configure apache(s).  
