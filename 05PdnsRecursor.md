@@ -69,6 +69,7 @@ nameserver 192.168.90.41
 ### 5.6 Firewall.  
   
 Create a bi-directional rule.  
+Maybe already done.  
 `ufw allow  53/udp`  
 `ufw allow OUT 53/udp`  
 `ufw status verbose`  
