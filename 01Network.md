@@ -82,5 +82,5 @@ Reset the network card.
 Update.  
 `dnf  update`  
 
-Restart mail server.  
+Restart Dns1 server.  
 `reboot` or `init6`  
