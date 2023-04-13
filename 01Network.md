@@ -82,5 +82,36 @@ Reset the network card.
 Update.  
 `dnf  update`  
 
+## 1.4 Firewall.  
+Take over the rules of the TemplateVM firewall.  
+See [Firewall configuration](../../TemplateVM/wiki/03Firewall)  
+Add rules.  
+  ```  
+  ufw allow 'DNS'  
+  ufw allow 'WWW Full'  
+  ```  
+ `ufw status verbose`  
+```  
+ Status: active  
+Logging: on (medium)  
+Default: deny (incoming), deny (outgoing), disabled (routed)  
+New profiles: skip  
+  
+To                         Action      From  
+--                         ------      ----  
+22                         ALLOW IN    192.168.14.0/29  
+53/udp                     ALLOW IN    Anywhere 
+80,443/tcp (WWW Full)      ALLOW IN    Anywhere  
+  
+123/udp (NTP2)             ALLOW OUT   Anywhere  
+25/tcp (SMTP)              ALLOW OUT   Anywhere 
+587/tcp (SMTP TLS)         ALLOW OUT   Anywhere  
+465/tcp (SMTP SSL)         ALLOW OUT   Anywhere  
+143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
+993/tcp (IMAP SSL)         ALLOW OUT   Anywhere  
+53 (DNS)                   ALLOW OUT   Anywhere  
+80,443/tcp (WWW Full)      ALLOW OUT   Anywhere  
+67,68/udp (DHCP)           ALLOW OUT   Anywhere  
+```  
 Restart Dns1 server.  
 `reboot` or `init6`  
