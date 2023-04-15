@@ -30,7 +30,7 @@ local-port=8669
 ### 5.4 Pdns-recursor.  
   
 `vi /etc/pdns-recursor/recursor.conf`  
-Please add any reverse resolution areas you have declared.  
+Please put the redirects of areas managed by their servers.  
 ```  
 # forward-zones Zones for which we forward queries, comma separated domain=ip pairs  
 forward-zones=ol26modk.com=127.0.0.1:8669, 50.168.192.in-addr.arpa=127.0.0.1:8669, 90.168.192.in-addr.arpa=127.0.0.1:8669  
