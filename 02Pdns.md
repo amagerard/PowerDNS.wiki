@@ -2,9 +2,9 @@
   
 [Almalinux](../../TemplateVM/wiki/home)  
 ### Almalinux/Powerdns  
-|[1- Network](./01Network)|2- Pdns|[3- Mariadb](./03Mariadb)|[4- PowerAdmin](./04Poweradmin)|  
-|:---|:---|:---|:---|  
-|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|[7- GnomeShell](./07GnomeShell)|[8-Synoptic](./08Synoptic)|  
+|[1- Network](./01Network)|2- Pdns|[3- Mariadb](./03Mariadb)|[4- PowerAdmin](./04Poweradmin)| |    
+|:---|:---|:---|:---|:---|    
+|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|[7- GnomeShell](./07GnomeShell)|[8-Synoptic](./08Synoptic)|[09-ManageDns](./09ManageDns)|    
   
 # 2. Install pdns.  
 `dnf install pdns pdns-backend-mysql`  
