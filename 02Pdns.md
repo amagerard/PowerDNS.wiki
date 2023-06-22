@@ -30,8 +30,9 @@ query-cache-ttl=300
 Check that:  
 `dnsmasq` and `systemd-resolver` are disabled.  
 Service to disable.May already be done.  
-See the status of all services.  
-`systemctl list-unit-files --type=service`  
+See the status of this services.  
+`systemctl list-unit-files --type=service | grep dnsmasq`    
+``systemctl list-unit-files --type=service | grep systemd-resolver`  
 To put a service in disable status.  
 `systemctl disable <service>`  
   
