@@ -47,7 +47,7 @@ Be careful if there is an error you will have to start all over again.
   
 Example: configuring mariadb.  
 Connect to mariadb as a user with sufficient privileges and issue the following commands.  
-`mysql -u root -p`  
+`mariadb -u root -p`  
 `use powerdns ;`  
 ```  
 CREATE TABLE domains (  
