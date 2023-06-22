@@ -11,7 +11,7 @@
 Mariadb update added to the repositories.  
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
 `dnf update`  
-`dnf install MariaDB-server`  
+`dnf install MariaDB-server  MariaDB-client-compat`    
 `systemctl enable --now mariadb`  
 Secure MariaDB.  
 Example for root password: `XTG56AB50!`  
