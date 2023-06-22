@@ -32,7 +32,7 @@ Check that:
 Service to disable.May already be done.  
 See the status of this services.  
 `systemctl list-unit-files --type=service | grep dnsmasq`    
-``systemctl list-unit-files --type=service | grep systemd-resolver`  
+`systemctl list-unit-files --type=service | grep systemd-resolver`  
 To put a service in disable status.  
 `systemctl disable <service>`  
   
