@@ -30,13 +30,13 @@ Reload privilege tables now? [Y/n] y
   
 ## 3.2 Create powerdns database.  
 Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d  
-`mysql -u root -e "create database powerdns  default character set utf8mb4 collate utf8mb4_bin;"`  
+`mariadb -u root -e "create database powerdns  default character set utf8mb4 collate utf8mb4_bin;"`  
   
-`mysql -u root -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
+`mariadb -u root -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
   
-`mysql -u root -e "grant all privileges on *.* to adminpdns@localhost;"`  
+`mariadb -u root -e "grant all privileges on *.* to adminpdns@localhost;"`  
   
-`mysql -u root -e "flush privileges;"`  
+`mariadb -u root -e "flush privileges;"`  
   
 ## 3.4 Populate the powerdns database.  
 Attention, please take the tables from the site:  
