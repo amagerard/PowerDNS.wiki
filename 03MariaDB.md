@@ -143,7 +143,7 @@ CREATE UNIQUE INDEX namealgoindex ON tsigkeys(name, algorithm);
 ```  
 To display all tables.  
 ```  
-mysql> show tables;  
+MariaDB [powerdns]>show tables;  
 +--------------------+  
 | Tables_in_powerdns |  
 +--------------------+  
