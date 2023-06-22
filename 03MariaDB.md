@@ -30,7 +30,7 @@ Reload privilege tables now? [Y/n] y
   
 ## 3.2 Create powerdns database.  
 Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d  
-`mariadb -u root -e "create database powerdns  default character set utf8mb4 collate utf8mb4_bin;"`  
+`mariadb -u root -e "create database powerdns;"`  
   
 `mariadb -u root -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
   
