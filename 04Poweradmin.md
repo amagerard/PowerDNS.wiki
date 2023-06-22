@@ -8,9 +8,13 @@
 # 4. Poweradmin.  
   
 ## 4.1 Php.  
-Php provided by Almalinux is sufficient.  
-I don't need Remi's deposit.  
-https://rpms.remirepo.net/enterprise/9/safe/x86_64/repoview/  
+PHP installation from the remi repository.  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.2.rpm`  
+Choose php version 8.2    
+PHP module flow reset.  
+`dnf module reset php`  
+Enable PHP module stream: REMI-8.2.  
+`dnf module enable php:remi-8.2`  
 Install php packages.  
 `dnf install php-common php-pdo php-cli php-fpm php-mbstring php-opcache php-xml php  php-mysqlnd php-gd php-intl`  
 Start the php-fpm service.  
