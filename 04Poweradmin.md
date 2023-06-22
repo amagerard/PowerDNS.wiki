@@ -49,7 +49,10 @@ Step2:
 Step3:  
 ```  
        utilisateur : adminpdns  
+       Database type: MySQL
+       Hostname: localhost
        mot de passe : 641fqAB4d  
+       DB port : 3306
        database : powerdns  
        power admin administrator : D51mAB49!  
 ```  
