@@ -159,6 +159,26 @@ ol26modk.com           MX           hermes.ol26modk.com                         
 .ol26modk.com
 Add Record     Add also reverse record  
 ```  
+
+### 9.5.4 Example type NS.  
+Who is the dns server for the domain `ol26modk.com`.  
+Go to "Home", then "List zones" edit `ol26modk.com`.  
+```  
+Home / Zones  
+List Zones  
+
+Name                     Type     Records    Owner              Full name  
+ol26modk.com             master    1         <your username>    <your username>    [edit][delete] 
+```  
+Enter Server NS for the domain `ol26modk.com`. 
+```  
+Name                  Type            Content                Priority               TTL
+ <nothing>             NS            dns1.ol26modk.com                             86400  
+.ol26modk.com
+Add Record     Add also reverse record  
+```  
+
+
 ## 9.6 Check the dns name.  
 Open a terminal console.  
 ```  
