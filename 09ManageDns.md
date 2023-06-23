@@ -177,9 +177,13 @@ Name                  Type            Content                Priority           
 .ol26modk.com
 Add Record     Add also reverse record  
 ```  
+## 9.6 Pdnsutil.  
+View the errors.  
+`pdnsutil check-zone ol26modk.com`  
+View Zone Records.  
+`pdnsutil list-zone ol26modk.com`  
 
-
-## 9.6 Check the dns name.  
+## 9.7 Check the dns name.  
 Open a terminal console.  
 ```  
 nslookup 
