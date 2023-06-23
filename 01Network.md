@@ -14,7 +14,9 @@ The VM PowerDns is a TemplateVM clone.
 See the installation of [TemplateVM](../../TemplateVM/wiki/01Installation).  
 The status of selinux is 'permissive'.  
 `vi /etc/crontab`  
-This is the Almalinux version 9.2.  
+``` 
+This is  the Almalinux version 9.2 , pdns-4.7.4, MariaDB-server-11.0.2  
+``` 
 ```  
 @reboot root setenforce 0  
 
