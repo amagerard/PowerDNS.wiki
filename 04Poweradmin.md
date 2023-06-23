@@ -89,7 +89,7 @@ $session_key = '#sDjrhCv(D60yAH8^D)w-qc^SqQy)N_GBQ#yhYYj!(JzA-';
   
 $iface_lang = 'fr_FR';  
   
-$dns_hostmaster = 'hostmaster@ol26modk.com';  
+$dns_hostmaster = 'hostmaster.ol26modk.com';  
 $dns_ns1 = 'dns1.ol26modk.com';  
 $dns_ns2 = '';  
   
