@@ -39,9 +39,7 @@ Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d
 `mariadb -u root -e "flush privileges;"`  
   
 ## 3.4 Populate the powerdns database.  
-Attention, please take the tables from the site:  
-https://doc.powerdns.com/md/authoritative/howtos/  
-The tables below dates of February 6, 2023.  
+The tables below dates of june 23,2023.  
 Copy and paste.  
 Be careful if there is an error you will have to start all over again.  
   
