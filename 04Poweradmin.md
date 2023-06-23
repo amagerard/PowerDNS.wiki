@@ -96,7 +96,7 @@ $dns_ns2 = '';
 $ignore_install_dir = true;  
 ```  
 You must copy the contents of what is displayed in step 6 and paste it in.  
-What is above is an example. 
+What is above is an example.  
 `vi /var/www/html/poweradmin/inc/config.inc.php`  
 `chown apache:apache /var/www/html/poweradmin/inc/config.inc.php`  
 
