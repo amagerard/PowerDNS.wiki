@@ -14,8 +14,10 @@ The VM PowerDns is a TemplateVM clone.
 See the installation of [TemplateVM](../../TemplateVM/wiki/01Installation).  
 The status of selinux is 'permissive'.  
 `vi /etc/crontab`  
+This is the Almalinux version 9.2.  
 ```  
 @reboot root setenforce 0  
+
 ```  
 ## 1.2 Precaution.  
 I do not recommend installing  VM PowerDns in the same Lan  
