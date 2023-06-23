@@ -16,7 +16,8 @@ The status of selinux is 'permissive'.
 `vi /etc/crontab`  
 ```  
 @reboot root setenforce 0  
-```  
+``` 
+Be careful.   
 ``` 
 Update june 23 ,2023.  
 This is  the Almalinux version 9.2 , pdns-4.7.4, MariaDB-server-11.0.2  
