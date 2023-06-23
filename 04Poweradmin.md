@@ -46,12 +46,12 @@ Step1:
 Step2:  
 "blah blah"  
   
-Step3:  
+Step3:  (in french of course )
 ```  
        utilisateur : adminpdns  
+       mot de passe : 641fqAB4d
        Database type: MySQL
        Hostname: localhost
-       mot de passe : 641fqAB4d  
        DB port : 3306
        database : powerdns  
        power admin administrator : D51mAB49!  
@@ -60,7 +60,7 @@ Step4:
 ```  
        Nom d'utilisateur: teacher  
        Mot de passe : 0YhklGDvF  
-       Hostmaster : hostmaster@ol26modk.com  
+       Hostmaster : hostmaster.ol26modk.com  
        Primary server dns1.ol26modk.com  
  ```  
   
@@ -71,10 +71,12 @@ Step5:
        CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF';  
        GRANT SELECT, INSERT, UPDATE, DELETE  ON powerdns.*  TO 'teacher'@'localhost';  
        flush privileges;  
+
+You have to open MariaDB on line in command.  
+mariadb -u root -P  
   ```  
   
  Step6:  
- `vi /var/www/html/poweradmin/inc/config.inc.php`  
 ```  
   <?php  
 $db_host = 'localhost';  
@@ -93,9 +95,13 @@ $dns_ns2 = '';
   
 $ignore_install_dir = true;  
 ```  
+You must copy the contents of what is displayed in step 6 and paste it in.  
+What is above is an example. 
+`vi /var/www/html/poweradmin/inc/config.inc.php`  
 `chown apache:apache /var/www/html/poweradmin/inc/config.inc.php`  
-  
+
 Step 7:  
+You should (must!) remove the directory "install/".   
 `mv /var/www/html/poweradmin/install /var/www/html/poweradmin/backup`  
   
   
