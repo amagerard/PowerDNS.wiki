@@ -110,9 +110,11 @@ You should (must!) remove the directory "install/".
   
 ## 4.3.4 First session.  
 `http://localhost/poweradmin/`  
+or `http://<IP>/poweradmin/` 
 ```  
          Nom d'utilisateur : admin  
          Mot de passe      : D51mAB49!  
+
 ```  
 ## 4.3.5  Apache(s).  
 ### 4.3.5.1 Create certificates.  
