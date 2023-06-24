@@ -44,7 +44,7 @@ or `http://<IP>/poweradmin/install/`
 Step1:  
 "I speak French"  
 You have guessed that I am French.  
-I am not very good in English but I try.  
+I am not very good in English but i learn.  
   
 Step2:  
 "blah blah"  
