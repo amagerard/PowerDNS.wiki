@@ -7,6 +7,7 @@
 |[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|[7- GnomeShell](./07GnomeShell)|[8-Synoptic](./08Synoptic)|[09-ManageDns](./09ManageDns)|    
   
 # 2. Install pdns.  
+It is the version 4.7.4.  
 `dnf install pdns pdns-backend-mysql`  
   
 ## 2.1 Installation.  
