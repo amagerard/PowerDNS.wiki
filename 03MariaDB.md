@@ -49,8 +49,6 @@ It is for version pdns 4.7.4.
 The tables have changed.   
 Be careful if you had pdns 4.6 for one upgrade to 4.7.  
   
-Be careful if there is an error you will have to start all over again.  
-  
 Connect to mariadb as a user with sufficient privileges and issue the following commands.  
 `mariadb -u root -p`  
 `use powerdns ;`  
