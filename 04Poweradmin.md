@@ -115,7 +115,7 @@ or `http://<IP>/poweradmin/`
          Nom d'utilisateur : admin  
          Mot de passe      : D51mAB49!  
 ```  
-Go to [09-ManageDns](./09ManageDns) if you want If you want to add a record.  
+Go to [ManageDns](./09ManageDns) if you want to add a record.  
  
 ## 4.3.5  Apache(s).  
 ### 4.3.5.1 Create certificates.  
