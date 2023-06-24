@@ -43,7 +43,12 @@ Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d
   
 `mariadb -u root -e "flush privileges;"`  
   
-## 3.4 Populate the powerdns database.  
+## 3.4 Populate the powerdns database. 
+  
+It is for version pdns 4.7.4.  
+The tables have changed.   
+Be careful if you had pdns 4.6 for one upgrade to 4.7.  
+  
 The tables below dates of june 23,2023.  
 Copy and paste.  
 Be careful if there is an error you will have to start all over again.  
