@@ -33,7 +33,7 @@ Please put the redirects of areas managed by their servers.
 ```  
 # forward-zones Zones for which we forward queries, comma separated domain=ip pairs  
 forward-zones=ol26modk.com=127.0.0.1:8669, 50.168.192.in-addr.arpa=127.0.0.1:8669, 90.168.192.in-addr.arpa=127.0.0.1:8669  
-## If you have domain server   
+## If you have domain server AD.    
 forward-zones += ol26modk.local=192.168.40.41:53 
 ```  
 Put the redirection dns server (here 1.1.1.1).  
