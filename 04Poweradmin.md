@@ -76,7 +76,7 @@ Step5:
        flush privileges;  
 
 You have to open MariaDB on line in command.  
-`mariadb -u root -p`     
+mariadb -u root -p     
   ```  
   
  Step6:  
