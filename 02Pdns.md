@@ -21,8 +21,6 @@ Configure pdns.
 local-address=0.0.0.0  
 local-port=53  
 master=yes  
-cache-ttl=300  
-query-cache-ttl=300  
 ```  
 `systemctl enable --now pdns`  
 `systemctl status pdns`  
