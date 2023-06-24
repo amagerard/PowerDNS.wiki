@@ -40,6 +40,7 @@ The version I use is V3-5-1 (Apr 5th, 2023).
 ### 4.3.2 Configuration.  
 Browser: firefox or chromium.  
 `http://localhost/poweradmin/install/`  
+or `http://<IP>/poweradmin/install/`  
 Step1:  
 "I speak French"  
   
