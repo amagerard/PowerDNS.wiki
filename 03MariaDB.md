@@ -56,7 +56,8 @@ Example: configuring mariadb.
 Connect to mariadb as a user with sufficient privileges and issue the following commands.  
 `mariadb -u root -p`  
 `use powerdns ;`  
-Copy and paste. 
+Copy and paste.  
+Be careful if there is an error you will have to start all over again. 
 ```  
 CREATE TABLE domains (  
   id                    INT AUTO_INCREMENT,  
