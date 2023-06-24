@@ -26,6 +26,8 @@ local-address=0.0.0.0
 # local-port    The port on which we listen  
 local-port=8669  
 ```  
+`systemctl restart pdns`  
+
 ### 5.4 Pdns-recursor.  
   
 `vi /etc/pdns-recursor/recursor.conf`  
