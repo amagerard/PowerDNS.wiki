@@ -13,6 +13,7 @@ Mariadb update added to the repositories.
 `dnf update`  
 `dnf install MariaDB-server`      
 `systemctl enable --now mariadb`  
+
 It is the version MariaDB 11.0.2.  
 The mysql command is replaced by mariadb.  
 If you want to use the MySQL command, you must install MariaDB-client-compat.  
