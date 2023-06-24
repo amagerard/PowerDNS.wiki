@@ -43,6 +43,8 @@ Browser: firefox or chromium.
 or `http://<IP>/poweradmin/install/`  
 Step1:  
 "I speak French"  
+You have guessed that I am French.  
+I am not very good in English but I try.  
   
 Step2:  
 "blah blah"  
