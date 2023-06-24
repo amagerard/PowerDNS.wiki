@@ -189,6 +189,6 @@ gmysql Connection successful. Connected to database 'powerdns' on '127.0.0.1'
   
 ## 3.5 MariadB backup.  
 Save the powerdns database.  
-`mysqldump -u root  -p powerdns   > backup_powerdns.sql`  
+`mariadb-dump -u root  -p powerdns   > backup_powerdns.sql`  
 Restore the powerdns database.  
-`mysql -u root -p powerdns < backup_powerdns.sql`  
+`mariadb -u root -p powerdns < backup_powerdns.sql`  
