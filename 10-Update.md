@@ -25,8 +25,8 @@ systemctl disable httpd
 reboot
 
 ### 4. Put your dns  
-`vi /etc/resolv.conf`
-`name server <your server>`    
+`vi /etc/resolv.conf`  
+`name server <your server>`      
 ### 5. Uninstall MariaDB-server.  
 `dnf remove MariaDB-server`  
 ### 6. Uninstall PHP.  
