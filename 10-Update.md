@@ -43,7 +43,9 @@ reboot
 
 ### 11. Install MariaDB.  
 `dnf install MariaDB-server`    
-#### 11.1. Update database powerdns.  
+#### 11.1. Start MariaDB.  
+`systemctl start mariadb` 
+#### 11.2. Update database powerdns.  
 `mariadb -u root -p`  
 ```  
 MariaDB [(none)]> use powerdns;
@@ -55,8 +57,6 @@ CREATE INDEX catalog_idx ON domains(catalog);
 FLUSH PRIVILEGES;  
 exit  
 ```  
-#### 11.2. Start MariaDB.  
-`systemctl start mariadb`  
 #### 11.3. Update MariaDB.    
 `mariadb-upgrade -u  root -p`    
 All is "OK". 
