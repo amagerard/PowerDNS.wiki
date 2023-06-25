@@ -26,7 +26,7 @@ reboot
 
 ### 4. Put your DNS.    
 `vi /etc/resolv.conf`  
-`name server <your IP DNS server>`      
+`name server <your IP DNS server or 1.1.1.1 >`      
 ### 5. Uninstall MariaDB-server.  
 `dnf remove MariaDB-server`  
 ### 6. Uninstall PHP.  
