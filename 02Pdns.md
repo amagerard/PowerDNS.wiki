@@ -10,6 +10,8 @@
 |:---|:---|:---|:---|:---|:---|      
 |[7- GnomeShell](./07GnomeShell)|[8-Synoptic](./08Synoptic)|[09-ManageDns](./09ManageDns)||| 
 
+
+
   
 # 2. Install pdns.  
 It is the version 4.7.4.  
