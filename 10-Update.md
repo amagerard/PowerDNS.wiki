@@ -67,7 +67,7 @@ All is "OK".
 `systemctl start pdns`  
 View status pdns.  
 `systemctl status pdns`  
-Open another terminal console.
+Open another terminal console.  
 `journalctl -f `   
 Show any errors.  
 Ckeck  zone.  
