@@ -117,10 +117,20 @@ Copy your config.inc.php old version poweradmin.
 ### 19. Selinux enforcing. 
 `vi /etc/crontab`  
 `#@reboot root setenforce 0`   
+Verify that setroubleshoot is present.  
+`rpm -qa| grep setroubleshoot`  
+If not present, it will have to be installed.  
+`dnf install setroubleshoot`  
 ### 20.Restart DNS1.  
 `reboot`  
 ### 21. Start all services.  
 be careful with selinux.  
+Verify that setroubleshoot is present.  
+`rpm -qa| grep setroubleshoot`  
+If not present, it will have to be installed.  
+`dnf install setroubleshoot`  
+Restart the machine.  
+`reboot` ou `init 6`  
 ```  
 systemctl enable --now mariadb  
 systemctl enable --now pdns  
