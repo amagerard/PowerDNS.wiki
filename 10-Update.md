@@ -24,7 +24,7 @@ systemctl disable httpd
 ### 3. Restart DNS1.  
 reboot
 
-### 4. Put your dns 
+### 4. Put your dns  
 `vi /etc/resolv.conf`
 `name server <your server>`    
 ### 5. Uninstall MariaDB-server.  
