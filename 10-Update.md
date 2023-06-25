@@ -74,7 +74,7 @@ Ckeck  zone.
 `pdnsutil list-zone ol26modk.com`  
 ### 14. Start pdns-recursor.  
 `systemctl start pdns-recursor`  
-View by nslookup  
+View by nslookup.    
 `nslookup dns1.ol26modk.com`  
 `nslookup google.com`  
 ### 15. Install php.  
