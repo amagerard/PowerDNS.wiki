@@ -36,7 +36,7 @@ reboot
 
 ### 8. Update MariaDB.  
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
-### 9. Update all package.  
+### 9. Update all packages.  
 `dnf update`    
 ### 10. Move ssl.conf.    
 `mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl.conf_ori`    
