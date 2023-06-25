@@ -5,7 +5,7 @@
 |:---|:---|:---|:---|:---|:---|      
 |[7- GnomeShell](./07GnomeShell)|[8-Synoptic](./08Synoptic)|09-ManageDns|[10-Update](./10Update)|| 
 
-#10. Update.
+# 10. Update.
 
 
 This follows a preceding installation with a  
