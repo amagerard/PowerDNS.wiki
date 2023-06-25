@@ -68,7 +68,7 @@ All is "OK".
 View status pdns.  
 `systemctl status pdns`  
 Open another terminal console.
-`journalctl -f ` 
+`journalctl -f `   
 Show any errors.  
 Ckeck  zone.  
 `pdnsutil list-zone ol26modk.com`  
