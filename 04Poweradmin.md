@@ -30,12 +30,12 @@ Start the php-fpm service.
 ### 4.3.1 Installation.  
 Download the latest version of poweradmin from the site.  
 https://www.poweradmin.org/  
-The version I use is V3-5-1 (Apr 5th, 2023).  
+The version I use is V3-6-1 (Apr 5th, 2023).  
 `cd /opt`  
-`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v3.5.1.tar.gz`  
-`tar xvzf v3.5.1.tar.gz`  
-`cp -R /opt/poweradmin-3.5.1 /var/www/html/`  
-`mv /var/www/html/poweradmin-3.5.1 /var/www/html/poweradmin`  
+`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v3.6.1.tar.gz`  
+`tar xvzf v3.6.1.tar.gz`  
+`cp -R /opt/poweradmin-3.6.1 /var/www/html/`  
+`mv /var/www/html/poweradmin-3.6.1 /var/www/html/poweradmin`  
 `chown -R apache:apache /var/www/html/poweradmin`  
 ### 4.3.2 Configuration.  
 Browser: firefox or chromium.  
