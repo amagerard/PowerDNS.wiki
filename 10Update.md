@@ -36,7 +36,7 @@ reboot
 
 ### 4. Put Cloudflare DNS.    
 `vi /etc/resolv.conf`  
-`name server <your IP DNS server or 1.1.1.1 >`      
+`name server  1.1.1.1 `      
 ### 5. Uninstall MariaDB-server.  
 `dnf remove MariaDB-server`  
 ### 6. Uninstall PHP.  
