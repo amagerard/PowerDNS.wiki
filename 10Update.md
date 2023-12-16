@@ -10,13 +10,13 @@
 ## 10.1 Uptade december 16 2023   
 
 This follows a preceding installation with a  
-VM Template Alamlinux 9.1  
+VM Template Alamlinux 9.2  
 The procedure allows you to update:  
-- Almalinux 9.1 to 9.2  
-- Mariadb 10 to 11.0.2  
-- pdns 4.6 to 4.7  
-- PHP 8.0 to 8.2  
-- Poweradmin 3.4.2 to 3.5.1  
+- Almalinux 9.2 to 9.3  
+- Mariadb  11.0.2  to 11.2.2
+- pdns 4.7 to 4.8  
+- PHP 8.2 to 8.3  
+- Poweradmin 3.5.1 to 3.6.1  
 
 
 ###  1. Disable all services. 
@@ -56,6 +56,7 @@ reboot
 #### 11.1. Start MariaDB.  
 `systemctl start mariadb` 
 #### 11.2. Update database powerdns.  
+Only you have old pdns 4.6.   
 `mariadb -u root -p`  
 ```  
 MariaDB [(none)]> use powerdns;
@@ -70,7 +71,8 @@ exit
 #### 11.3. Update MariaDB.    
 `mariadb-upgrade -u  root -p`    
 All is "OK". 
-### 12. Delete  your dns. 
+### 12. Update  your dns. 
+Change 1.1.1.1  to `<IP DNS1>`    
 `vi /etc/resolv.conf`  
 `name server <IP DNS1> ` 
 ### 13. Start pdns.  
@@ -90,21 +92,21 @@ View by nslookup.
 ### 15. Install php.  
 PHP installation from the remi repository.  
 `dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.2.rpm`  
-Choose php version 8.2  
+Choose php version 8.3  
 PHP module flow reset.  
 `dnf module reset php` 
-Enable PHP module stream: REMI-8.2.  
-`dnf module enable php:remi-8.2`  
+Enable PHP module stream: REMI-8.3.  
+`dnf module enable php:remi-8.3`  
 Install php packages.  
 `dnf install php-common php-pdo php-cli php-fpm php-mbstring php-opcache php-xml php  php-mysqlnd php-gd php-intl`  
 Start the php-fpm service.  
 `systemctl start php-fpm`  
-### 16. Install latest poweradmin - 3.5.1   
+### 16. Install latest poweradmin - 3.6.1   
 `cd /opt`  
-`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v3.5.1.tar.gz`    
-`tar xvzf v3.5.1.tar.gz`  
-`cp -R /opt/poweradmin-3.5.1 /var/www/html/`  
-`mv /var/www/html/poweradmin-3.5.1 /var/www/html/poweradmin`  
+`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v3.6.1.tar.gz`    
+`tar xvzf v3.6.1.tar.gz`  
+`cp -R /opt/poweradmin-3.6.1 /var/www/html/`  
+`mv /var/www/html/poweradmin-3.6.1 /var/www/html/poweradmin`  
 `chown -R apache:apache /var/www/html/poweradmin`  
 Move file install.  
 `mv /var/www/html/poweradmin/install /var/www/html/poweradmin/backup`  
