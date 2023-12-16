@@ -23,7 +23,7 @@ Be careful.
 Update December 16 ,2023.  
 This is  the Almalinux version 9.3 , pdns-4.8.3, MariaDB-server-11.2.2  
 ``` 
-See [Update december 16,2023](./10Update)  
+If you already have a PowerDns Almalinux 9.1 or 9.2 version, see [Update december 16,2023](./10Update).  
 
 ## 1.2 Precaution.  
 I do not recommend installing  VM PowerDns in the same Lan  
