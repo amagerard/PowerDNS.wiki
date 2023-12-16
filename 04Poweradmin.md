@@ -77,6 +77,12 @@ Step5:
        GRANT SELECT, INSERT, UPDATE, DELETE  ON powerdns.*  TO 'teacher'@'localhost';  
        flush privileges;  
 
+```  
+Be careful about "CREATE USER 'teacher'@'localhost ..... '  
+I did not respect what is displayed.  
+I put : 
+`CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF'; `  
+```  
 You have to open MariaDB on line in command.  
 mariadb -u root -p     
   ```  
