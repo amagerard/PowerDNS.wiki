@@ -20,8 +20,8 @@ The status of selinux is 'permissive'.
 ``` 
 Be careful.   
 ``` 
-Update june 23 ,2023.  
-This is  the Almalinux version 9.2 , pdns-4.7.4, MariaDB-server-11.0.2  
+Update December 16 ,2023.  
+This is  the Almalinux version 9.3 , pdns-4.8.3, MariaDB-server-11.2.2  
 ``` 
 See [Update pdns 4.6 to 4.7.](./10Update)  
 
