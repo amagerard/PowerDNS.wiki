@@ -65,6 +65,7 @@ Step4:
        Mot de passe : 0YhklGDvF  
        Hostmaster : hostmaster.ol26modk.com  
        Primary server dns1.ol26modk.com  
+       Secondary server dns2.ol26modk.com  
  ```  
   
 Step5:  
