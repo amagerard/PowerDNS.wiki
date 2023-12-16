@@ -7,7 +7,7 @@
 
 # 10. Update.
 
-## 10.1 Pdns 4.6 to 4.7 
+## 10.1 Uptade december 16 2023   
 
 This follows a preceding installation with a  
 VM Template Alamlinux 9.1  
