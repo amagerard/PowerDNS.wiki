@@ -67,7 +67,8 @@ Step4:
        Primary server dns1.ol26modk.com  
        Secondary server dns2.ol26modk.com  
  ```  
-  
+  You have to put a second DNS server but you can delete it next.  
+
 Step5:  
 ```  
        msql -u root -p  
