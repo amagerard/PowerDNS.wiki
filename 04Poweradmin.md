@@ -84,7 +84,11 @@ I put :
 `CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF'; `  
 ```  
 You have to open MariaDB on line in command.  
-mariadb -u root -p     
+mariadb -u root -p 
+use powerdns ;  
+       CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF';  
+       GRANT SELECT, INSERT, UPDATE, DELETE  ON powerdns.*  TO 'teacher'@'localhost';  
+       flush privileges;      
   ```  
   
  Step6:  
