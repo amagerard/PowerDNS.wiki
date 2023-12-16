@@ -7,7 +7,7 @@
 
 # 10. Update.
 
-## 10.1 Update december 16 2023   
+## 10.1 Update december 16,2023   
 
 This follows a preceding installation with a  
 VM Template Alamlinux 9.2  
