@@ -34,7 +34,7 @@ systemctl disable httpd
 ### 3. Restart DNS1.  
 reboot
 
-### 4. Put your DNS.    
+### 4. Put Cloudflare DNS.    
 `vi /etc/resolv.conf`  
 `name server <your IP DNS server or 1.1.1.1 >`      
 ### 5. Uninstall MariaDB-server.  
