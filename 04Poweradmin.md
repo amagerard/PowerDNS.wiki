@@ -162,8 +162,8 @@ nginx custom reconfiguration.
 
 - Configuring nginx.conf.  
 ` mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf_ori`  
-`vi /etc/nginx/nginx.conf`  
 
+`vi /etc/nginx/nginx.conf`  
 ```   
  # For more information on configuration, see:
 #   * Official English Documentation: http://nginx.org/en/docs/
