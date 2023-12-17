@@ -16,7 +16,6 @@ If these requests concern the `ol26modk.com` domain , pdns-recursor redirects th
 For other domains pdns-recursor redirects these requests to another dns server.  
 ### 5.2 Installation.  
 `dnf install pdns-recursor`  
-`systemctl enable --now pdns-recursor`  
 ### 5.3 Pdns.  
 pdns configuration to listen on port 8669.  
 `vi /etc/pdns/pdns.conf`  
@@ -27,6 +26,7 @@ local-address=0.0.0.0
 local-port=8669  
 ```  
 `systemctl restart pdns`  
+`systemctl enable --now pdns-recursor`  
 
 ### 5.4 Pdns-recursor.  
   
