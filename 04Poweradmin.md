@@ -49,7 +49,7 @@ Browser: firefox or chromium.
 `http://localhost/poweradmin/install/`  
 or `http://<IP>/poweradmin/install/`  
 Step1:  
-"I speak French"  
+"Je préfère continuer en français."  
 You have guessed that i am French.  
 I am not very good in English but i learn.  
   
@@ -64,7 +64,7 @@ Step3:  (in french of course )
        Hostname: localhost
        DB port : 3306
        database : powerdns  
-       power admin administrator : D51mAB49!  
+       poweradmin administrator password: D51mAB49!  
 ```  
 Step4:  
 ```  
@@ -72,21 +72,19 @@ Step4:
        Mot de passe : 0YhklGDvF  
        Hostmaster : hostmaster.ol26modk.com  
        Primary server dns1.ol26modk.com  
-       Secondary server dns2.ol26modk.com  
+       Secondary server " "  
  ```  
-  You have to put a second DNS server but you can delete it next.  
-
-Step5:  
+ Step5:  
 ```  
-       msql -u root -p  
+       mariadb -u root -p  
        use powerdns ;  
        CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF';  
-       GRANT SELECT, INSERT, UPDATE, DELETE  ON powerdns.*  TO 'teacher'@'localhost';  
+       GRANT SELECT, INSERT, UPDATE, DELETE ON powerdns.* TO 'teacher'@'localhost'; 
        flush privileges;  
 
 ```  
-Be careful about "CREATE USER 'teacher'@'localhost ..... '  
-I did not respect what is displayed.  
+Be careful about "CREATE USER 'teacher'@'localhost' IDENTIFIED WITH mysql_native_password BY '0YhklGDvF'; '  
+You have an error in your SQL syntax.  
 I put : 
 `CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF'; `  
 ```  
