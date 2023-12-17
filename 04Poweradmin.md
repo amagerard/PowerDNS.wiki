@@ -305,6 +305,6 @@ http {
 
 ```  
 
-`systemctl restart  httpd`  
-`systemctl status   httpd`  
+`systemctl restart  nginx`  
+`systemctl status   nginx`  
   
