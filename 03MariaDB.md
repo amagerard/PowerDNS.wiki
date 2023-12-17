@@ -47,7 +47,7 @@ Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d
   
 ## 3.4 Populate the powerdns database. 
   
-It is for version pdns 4.8.3.  
+It is for version pdns 4.7. and more.    
 The tables have changed.   
 Be careful if you had pdns 4.6 for one upgrade to 4.7.  
   
