@@ -109,7 +109,7 @@ $iface_lang = 'fr_FR';
   
 $dns_hostmaster = 'hostmaster.ol26modk.com';  
 $dns_ns1 = 'dns1.ol26modk.com';  
-$dns_ns2 = '';  
+$dns_ns2 = '&amp;quot; &amp;quot;';  
   
 $ignore_install_dir = true;  
 ```  
