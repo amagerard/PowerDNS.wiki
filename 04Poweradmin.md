@@ -149,7 +149,7 @@ chmod 400 /etc/ssl/private/dns1.key
 chmod 400 /etc/ssl/certs/dns1.crt  
 rm   /etc/ssl/certs/dns1.csr 
 ```    
-### 4.3.5.2 htaccess  module for apache.  
+### 4.3.5.2 htaccess  module for nginx.  
 `dnf install httpd-tools`  
 Create user and password for .htpasswd.  
 `mkdir /etc/nginx/htaccess`  
