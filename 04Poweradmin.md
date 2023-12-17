@@ -113,7 +113,7 @@ $dns_ns2 = '&amp;quot; &amp;quot;';
   
 $ignore_install_dir = true;  
 ```  
-Be careful: change `$dns_ns2= ' '`  
+Be careful: change `$dns_ns2 = ' '`  
 
 You must copy the contents of what is displayed in step 6 and paste it in config.inc.php.   
 What is above is an example.  
