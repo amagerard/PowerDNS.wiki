@@ -15,7 +15,7 @@ See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).
 #@reboot root setenforce 0  
 ```  
 Stop services on startup.  
-`systemctl disable httpd`  
+`systemctl disable nginx`  
 `systemctl disable mariadb`  
 `systemctl disable php-fpm`  
 `systemctl disable pdns`  
@@ -50,7 +50,7 @@ Check services.
   
 `systemctl enable --now mariadb`  
 `systemctl status mariadb`  
-`systemctl enable --now  httpd`  
+`systemctl enable --now  nginx`  
 `systemctl status httpd` 
 `systemctl enable --now php-fpm`  
 `systemctl status php-fpm`   
