@@ -134,7 +134,7 @@ or `http://<IP>/poweradmin/`
 ```  
 Go to [ManageDns](./09ManageDns) if you want to add a record.  
  
-## 4.3.5  Apache(s).  
+## 4.3.5  Nginx ssl.  
 ### 4.3.5.1 Create certificates.  
 I need:  
 /etc/ssl/certs/dns1.crt (to be created).  
@@ -149,23 +149,18 @@ chmod 400 /etc/ssl/private/dns1.key
 chmod 400 /etc/ssl/certs/dns1.crt  
 rm   /etc/ssl/certs/dns1.csr 
 ```    
-### 4.3.5.2 SSL module for apache.  
-`dnf install mod_ssl`  
-### 4.3.5.3 Configure apache(s).  
-Apache custom reconfiguration.  
-  
-- Site configuration folder.  
-`mkdir /etc/httpd/sites-available`  
-- Folder of sites taken into account by apache.  
-`mkdir /etc/httpd/sites-enabled`  
-- Moved the default ssl.conf file.  
-`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available/ssl_ori.conf`  
-```
-Be careful after update httpd.    
-Update httpd restore `/etc/httpd/conf.d/ssl.conf`.    
-`mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl_ori.conf`
-```  
-- Configuring httpd.conf.  
+### 4.3.5.2 htaccess  module for apache.  
+`dnf install httpd-tools`  
+Create user and password for .htpasswd.  
+`mkdir /etc/nginx/htaccess`  
+Example :  
+user : teacher  
+password : 6412AB6F  
+`htpasswd -c /etc/nginx/htaccess/.htpasswd teacher`     
+### 4.3.5.3 Configure Nginx ssl .  
+nginx custom reconfiguration.  
+
+- Configuring nginx.conf.  
 `vi /etc/httpd/conf/httpd.conf`  
 ```  
 #Add the line "Listen 443" after "Listen 80".  
