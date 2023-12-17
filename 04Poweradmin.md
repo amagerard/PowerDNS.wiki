@@ -21,10 +21,17 @@ Start the php-fpm service.
 `systemctl enable --now   php-fpm`  
 `systemctl status  php-fpm`  
   
-## 4.2 Apache.  
-`dnf install httpd`  
-`systemctl enable --now   httpd`  
-`systemctl status httpd`  
+## 4.2 Nginx.  
+`dnf install nginx`  
+Delete IPv6  et change root.  
+`vi /etc/nginx/nginx.conf` 
+```  
+  # listen       [::]:80;
+  # root         /usr/share/nginx/html;
+    root         /var/www/html;
+```  
+`systemctl enable --now   nginx`  
+`systemctl status nginx`  
   
 ## 4.3 Poweradmin.  
 ### 4.3.1 Installation.  
