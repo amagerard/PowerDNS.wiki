@@ -16,7 +16,7 @@ Mariadb update added to the repositories.
 `dnf install MariaDB-server`      
 `systemctl enable --now mariadb`  
   
-It is the version MariaDB 11.0.2.  
+It is the version MariaDB 11.2.2.  
 The mysql command is replaced by mariadb.  
 If you want to use the MySQL command, you must install MariaDB-client-compat.  
   
@@ -47,7 +47,7 @@ Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d
   
 ## 3.4 Populate the powerdns database. 
   
-It is for version pdns 4.7.4.  
+It is for version pdns 4.8.3.  
 The tables have changed.   
 Be careful if you had pdns 4.6 for one upgrade to 4.7.  
   
