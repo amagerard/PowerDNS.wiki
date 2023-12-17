@@ -113,10 +113,12 @@ $dns_ns2 = '&amp;quot; &amp;quot;';
   
 $ignore_install_dir = true;  
 ```  
+Be careful: change `$dns_ns2= ' '`  
+
 You must copy the contents of what is displayed in step 6 and paste it in config.inc.php.   
 What is above is an example.  
 `vi /var/www/html/poweradmin/inc/config.inc.php`  
-`chown apache:apache /var/www/html/poweradmin/inc/config.inc.php`  
+`chown nginx:nginx /var/www/html/poweradmin/inc/config.inc.php`  
 
 Step 7:  
 You should (must!) remove the directory "install/".   
