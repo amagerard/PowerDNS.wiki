@@ -151,10 +151,10 @@ rm   /etc/ssl/certs/dns1.csr
 ```    
 ### 4.3.5.2 htaccess  module for nginx.  
 `dnf install httpd-tools`  
-Create user and password for .htpasswd.  
+Create login  and password for .htpasswd.  
 `mkdir /etc/nginx/htaccess`  
 Example :  
-user : teacher  
+login : teacher  
 password : 6412AB6F  
 `htpasswd -c /etc/nginx/htaccess/.htpasswd teacher`     
 ### 4.3.5.3 Configure Nginx ssl .  
