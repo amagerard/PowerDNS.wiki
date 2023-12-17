@@ -43,7 +43,7 @@ The version I use is V3-6-1 (OCT 27, 2023).
 `tar xvzf v3.6.1.tar.gz`  
 `cp -R /opt/poweradmin-3.6.1 /var/www/html/`  
 `mv /var/www/html/poweradmin-3.6.1 /var/www/html/poweradmin`  
-`chown -R apache:apache /var/www/html/poweradmin`  
+`chown -R nginx:nginx /var/www/html/poweradmin`  
 ### 4.3.2 Configuration.  
 Browser: firefox or chromium.  
 `http://localhost/poweradmin/install/`  
