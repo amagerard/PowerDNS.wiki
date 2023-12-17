@@ -280,7 +280,7 @@ http {
         include fastcgi_params;
         }
         allow 127.0.0.1;
-        allow 192.168.90.41/24; 
+        allow 192.168.90.41/32; 
         allow 192.168.80.0/24;
         deny all;
         }
