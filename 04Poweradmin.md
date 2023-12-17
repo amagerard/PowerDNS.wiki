@@ -248,8 +248,8 @@ http {
 #
     server {
     listen       443 ssl;
-#        listen       [::]:443 ssl http2;
-    #server_name  _;
+#   listen       [::]:443 ssl http2;
+#   server_name  _;
     server_name  dns1.ol26modk.com;
     root         /var/www/html;
 #
