@@ -51,7 +51,7 @@ Check services.
 `systemctl enable --now mariadb`  
 `systemctl status mariadb`  
 `systemctl enable --now  nginx`  
-`systemctl status httpd` 
+`systemctl status nginx`  
 `systemctl enable --now php-fpm`  
 `systemctl status php-fpm`   
 `systemctl enable --now  pdns`  
