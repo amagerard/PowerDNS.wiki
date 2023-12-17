@@ -75,16 +75,14 @@ Step4:
        Secondary server " "  
  ```  
  Step5:  
-```  
-       mariadb -u root -p  
-       use powerdns ;  
-       CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF';  
-       GRANT SELECT, INSERT, UPDATE, DELETE ON powerdns.* TO 'teacher'@'localhost'; 
-       flush privileges;  
-
-```  
 Be careful about "CREATE USER 'teacher'@'localhost' IDENTIFIED WITH mysql_native_password BY '0YhklGDvF'; '  
 You have an error in your SQL syntax.  
+```  
+       CREATE USER 'teacher'@'localhost' IDENTIFIED WITH mysql_native_password BY '0YhklGDvF';  
+       GRANT SELECT, INSERT, UPDATE, DELETE ON powerdns.* TO 'teacher'@'localhost'; 
+      
+```  
+
 I put : 
 `CREATE USER 'teacher'@'localhost' IDENTIFIED BY '0YhklGDvF'; `  
 ```  
