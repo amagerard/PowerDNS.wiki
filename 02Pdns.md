@@ -8,7 +8,7 @@
 
   
 # 2. Install pdns.  
-It is the version 4.7.4.  
+It is the version 4.8.3.  
 `dnf install pdns pdns-backend-mysql`  
   
 ## 2.1 Installation.  
