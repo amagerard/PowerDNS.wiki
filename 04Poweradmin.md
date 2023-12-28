@@ -9,7 +9,7 @@
   
 ## 4.1 Php.  
 PHP installation from the remi repository.  
-`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.2.rpm`  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.3.rpm`  
 Choose php version 8.3    
 PHP module flow reset.  
 `dnf module reset php`  
