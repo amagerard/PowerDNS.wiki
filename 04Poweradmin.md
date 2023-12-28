@@ -23,6 +23,10 @@ Start the php-fpm service.
   
 ## 4.2 Nginx.  
 `dnf install nginx`  
+The default folder for nginx is `/usr/share/nginx/html`.  
+I prefer change to `/var/www/html`  
+`mkdir /var/www`  
+`mkdir /var/www/html`  
 Delete IPv6  et change root.  
 `vi /etc/nginx/nginx.conf` 
 ```  
