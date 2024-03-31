@@ -10,54 +10,78 @@
 See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
   
 ## 6.1 Selinux Enforcing.  
-`vi /etc/crontab`  
-```  
-#@reboot root setenforce 0  
-```  
-Stop services on startup.  
-`systemctl disable nginx`  
-`systemctl disable mariadb`  
-`systemctl disable php-fpm`  
-`systemctl disable pdns`  
-`systemctl disable pdns-recursor`  
 Check that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
 If not present, it will have to be installed.  
 `dnf install setroubleshoot`  
-  
-Restart the machine.  
-`reboot` or `init 6`  
-  
-## 6.2 Troubleshooting alerts.  
+
+Enable selinux enforcing.  
+`setenforce 1`  
+```  
+Stop services.  
+`systemctl stop nginx`  
+`systemctl stop mariadb`  
+`systemctl stop php-fpm`  
+`systemctl stop pdns`  
+`systemctl stop pdns-recursor`  
+
+ ## 6.2 Troubleshooting alerts.  
   
 Open a console as root.  
 `journalctl -f`  
   
 Open another console as root.  
   
-1- Start each service one by one and view what is displayed `journalctl -f`.  
+#### 6.2.1 Start each service one by one and view what is displayed `journalctl -f`.  
 The log shows selinux errors and offers solution(s).  
-`systemctl enable --now <service>`  
+`systemctl start  <service>`  
 `systemctl status <service>`  
+
+Example:  
+``` 
+When you should report this as a bug.
+   You can generate a local policy module to allow this access.
+   Do
+   allow this access for now by executing:
+   # ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm
+   # semodule -X 300 -i my-phpfpm.pp
+```  
+You must do.  
+```  
+ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm 
+```  
+The answer will be.   
+``` 
+******************** IMPORTANT ***********************
+To make this policy package active, execute:
+
+semodule -i my-phpfpm.pp
+```  
+Type the answer.  
+`semodule -i my-phpfpm.pp`  
+
 Restart the service as many times until you no longer have selinux alert messages.  
-  
-2- Go to the wikijs web interface to open a session.  
-View the log which will show selinux errors and offer you a solution.  
-  
   
 After fixing all selinux alerts.  
 Check services.  
   
-`systemctl enable --now mariadb`  
+`systemctl start  mariadb`  
 `systemctl status mariadb`  
-`systemctl enable --now  nginx`  
+`systemctl start  nginx`  
 `systemctl status nginx`  
-`systemctl enable --now php-fpm`  
+`systemctl start  php-fpm`  
 `systemctl status php-fpm`   
-`systemctl enable --now  pdns`  
+`systemctl start  pdns`  
 `systemctl status pdns`  
-`systemctl enable --now  pdns-recursor`  
+`systemctl start  pdns-recursor`  
 `systemctl status pdns-recursor`  
   
-Finally, restart the server.  
+#### 6.2.2 Finally, you can permanently enable selinux enforcing.  
+Switching to selinux "enforcing".   
+`vi /etc/crontab`  
+```  
+# enable selinux enforcing  
+#@reboot root setenforce 0  
+```
+restart your server.  
 `reboot` ou `init 6`  
