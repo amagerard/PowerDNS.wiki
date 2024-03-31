@@ -17,7 +17,7 @@ If not present, it will have to be installed.
 
 Enable selinux enforcing.  
 `setenforce 1`  
-```  
+
 Stop services.  
 `systemctl stop nginx`  
 `systemctl stop mariadb`  
