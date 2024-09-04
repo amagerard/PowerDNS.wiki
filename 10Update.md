@@ -116,14 +116,14 @@ Copy your config.inc.php old version poweradmin.
 `systemctl start httpd`  
 ### 10.1.18 Open poweradmin.  
 `https://<ip DNS1>/poweradmin/`  
-### 19. Selinux enforcing. 
+### 10.1.19 Selinux enforcing. 
 `vi /etc/crontab`  
 `#@reboot root setenforce 0`   
 Verify that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
 If not present, it will have to be installed.  
 `dnf install setroubleshoot`  
-### 20.Restart DNS1.  
+### 10.1.20 Restart DNS1.  
 `reboot`  
 ### 10.1.21 Start all services.  
 be careful with selinux.  
