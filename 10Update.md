@@ -7,7 +7,7 @@
 
 # 10. Update.  
 ## 10.1 Updated September 4, 2024 (with nginx).  
-This follows a preceding installation with a  VM Template Alamlinux 9.3
+This follows a preceding installation with a  VM Template Alamlinux 9.3.  
 The procedure allows you to update:  
 - Almalinux 9.3 to 9.4  
 - Mariadb  11.2.2 to 11.5.2
