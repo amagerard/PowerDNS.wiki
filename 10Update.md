@@ -51,9 +51,9 @@ reboot
 ### 10.1.10 Move ssl.conf.    
 `mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl.conf_ori`    
 
-### 110.1.1. Install MariaDB.  
+### 10.1.11 Install MariaDB.  
 `dnf install MariaDB-server`    
-#### 11.1 Start MariaDB.  
+#### 11.1.11.1 Start MariaDB.  
 `systemctl start mariadb` 
 #### 10.1.11.2 Update database powerdns.  
 Only you have old pdns 4.6.   
