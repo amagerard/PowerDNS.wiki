@@ -53,7 +53,7 @@ reboot
 
 ### 10.1.11 Install MariaDB.  
 `dnf install MariaDB-server`    
-#### 11.1.11.1 Start MariaDB.  
+#### 10.1.11.1 Start MariaDB.  
 `systemctl start mariadb` 
 #### 10.1.11.2 Update database powerdns.  
 Only you have old pdns 4.6.   
