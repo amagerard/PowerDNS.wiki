@@ -19,7 +19,7 @@ The procedure allows you to update:
 - Poweradmin 3.5.1 to 3.6.1  
 
 
-###  1. Disable all services. 
+###  10.1.1 Disable all services. 
 ``` 
 systemctl disable mariadb  
 systemctl disable pdns  
@@ -27,35 +27,35 @@ systemctl disable pdns-recursor
 systemctl disable php-fpm  
 systemctl disable httpd  
 ```  
-### 2. Selinux permissive.    
+### 10.1.2 Selinux permissive.    
 `vi /etc/crontab`  
 @reboot root setenforce 0
 
-### 3. Restart DNS1.  
+### 10.1.3 Restart DNS1.  
 reboot
 
-### 4. Put Cloudflare DNS.    
+### 10.1.4 Put Cloudflare DNS.    
 `vi /etc/resolv.conf`  
 `name server  1.1.1.1 `      
-### 5. Uninstall MariaDB-server.  
+### 10.1.5 Uninstall MariaDB-server.  
 `dnf remove MariaDB-server`  
-### 6. Uninstall PHP.  
+### 10.1.6 Uninstall PHP.  
 `dnf remove php-common php-pdo php-cli php-fpm php-mbstring php-opcache php-xml php  php-mysqlnd php-gd php-intl`  
-### 7. Move  poweradmin.  
+### 10.1.7 Move  poweradmin.  
 `mv /var/www/html/poweradmin /var/www/html/poweradmin_old`  
 
-### 8. Update MariaDB.  
+### 10.1.8 Update MariaDB.  
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
-### 9. Update all packages.  
+### 10.1.9 Update all packages.  
 `dnf update`    
-### 10. Move ssl.conf.    
+### 10.1.10 Move ssl.conf.    
 `mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl.conf_ori`    
 
-### 11. Install MariaDB.  
+### 110.1.1. Install MariaDB.  
 `dnf install MariaDB-server`    
 #### 11.1. Start MariaDB.  
 `systemctl start mariadb` 
-#### 11.2. Update database powerdns.  
+#### 10.1.11.2. Update database powerdns.  
 Only you have old pdns 4.6.   
 `mariadb -u root -p`  
 ```  
@@ -68,14 +68,14 @@ CREATE INDEX catalog_idx ON domains(catalog);
 FLUSH PRIVILEGES;  
 exit  
 ```  
-#### 11.3. Update MariaDB.    
+#### 10.1.11.3. Update MariaDB.    
 `mariadb-upgrade -u  root -p`    
 All is "OK". 
-### 12. Update  your dns. 
+### 10.1.12. Update  your dns. 
 Change 1.1.1.1  to `<IP DNS1>`    
 `vi /etc/resolv.conf`  
 `name server <IP DNS1> ` 
-### 13. Start pdns.  
+### 10.1.13. Start pdns.  
 `systemctl start pdns`  
 View status pdns.  
 `systemctl status pdns`  
@@ -84,12 +84,12 @@ Open another terminal console.
 Show any errors.  
 Ckeck  zone.  
 `pdnsutil list-zone ol26modk.com`  
-### 14. Start pdns-recursor.  
+### 10.1.14. Start pdns-recursor.  
 `systemctl start pdns-recursor`  
 View by nslookup.    
 `nslookup dns1.ol26modk.com`  
 `nslookup google.com`  
-### 15. Install php.  
+### 10.1.15. Install php.  
 PHP installation from the remi repository.  
 `dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.2.rpm`  
 Choose php version 8.3  
@@ -101,7 +101,7 @@ Install php packages.
 `dnf install php-common php-pdo php-cli php-fpm php-mbstring php-opcache php-xml php  php-mysqlnd php-gd php-intl`  
 Start the php-fpm service.  
 `systemctl start php-fpm`  
-### 16. Install latest poweradmin - 3.6.1   
+### 10.1.16. Install latest poweradmin - 3.6.1   
 `cd /opt`  
 `wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v3.6.1.tar.gz`    
 `tar xvzf v3.6.1.tar.gz`  
@@ -113,9 +113,9 @@ Move file install.
 Copy your config.inc.php old version poweradmin.  
 `mv /var/www/html/poweradmin_old/inc/config.inc.php  /var/www/html/poweradmin/inc/config.inc.php`  
 `chown apache:apache /var/www/html/poweradmin/inc/config.inc.php`  
-### 17. Start httpd.  
+### 10.1.17. Start httpd.  
 `systemctl start httpd`  
-### 18. Open poweradmin.  
+### 10.1.18. Open poweradmin.  
 `https://<ip DNS1>/poweradmin/`  
 ### 19. Selinux enforcing. 
 `vi /etc/crontab`  
@@ -126,7 +126,7 @@ If not present, it will have to be installed.
 `dnf install setroubleshoot`  
 ### 20.Restart DNS1.  
 `reboot`  
-### 21. Start all services.  
+### 10.1.21. Start all services.  
 be careful with selinux.  
 Verify that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
@@ -141,7 +141,7 @@ systemctl enable --now pdns-recursor
 systemctl enable --now httpd  
 systemctl enable --now php-fpm  
  ```   
- ### 22. The End. 
+ ### 10.1.22. The End. 
  
 
 
