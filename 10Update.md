@@ -5,7 +5,20 @@
 |:---|:---|:---|:---|:---|:---|      
 |[7- GnomeShell](./07GnomeShell)|[8-Synoptic](./08Synoptic)|[09-ManageDns](./09ManageDns)|10-Update| 
 
-# 10. Update.
+# 10. Update.  
+
+## 10.2 Updated `php-fpm-8.3.11-1` August 28, 2024 (only with nginx)  
+-  You have after open session.  
+```  
+Invalid token (session timeout; refresh the page and try again?)   
+```  
+`cd /var/lib/php`  
+Change apache group by nginx .  
+`chgrp -R nginx opcache`  
+`chgrp -R nginx  session`  
+`chgrp -R nginx wsdlcache`  
+`systemctl restart php-fpm`  
+
 
 ## 10.1 Update december 16,2023 (with apache)  
 This follows a preceding installation with a  
