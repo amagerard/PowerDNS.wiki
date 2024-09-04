@@ -24,7 +24,7 @@ Update september 4 ,2024.
 This is  the Almalinux version 9.4 , pdns-4.8.4, MariaDB-server-11.5.2 , poweradmin 3.8.1  
 It's not apache but nginx  
 ``` 
-If you already have a PowerDns Almalinux 9.1 or 9.2 version, see [Update december 16,2023](./10Update).  
+If you already have a PowerDns Almalinux 9.1 or 9.2 version, see [Update december 16,2023 with apache](./10Update).  
 
 ## 1.2 Precaution.  
 I do not recommend installing  VM PowerDns in the same Lan  
