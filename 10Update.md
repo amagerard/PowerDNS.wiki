@@ -10,6 +10,7 @@
 ## 10.2 Updated `php-fpm-8.3.11-1` August 28, 2024 (only with nginx)  
 
 - You must do :  
+Change apache group by nginx .  
  
 `vi /etc/php-fpm.d/www.conf`  
 ```  
@@ -17,7 +18,7 @@ user : nginx
 group : nginx
 ```  
 `cd /var/lib/php`  
-Change apache group by nginx .  
+
 `chgrp -R nginx opcache`  
 `chgrp -R nginx  session`  
 `chgrp -R nginx wsdlcache`  
