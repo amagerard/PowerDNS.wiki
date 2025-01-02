@@ -160,7 +160,6 @@ group : nginx
 `chgrp -R nginx wsdlcache`  
 `systemctl restart php-fpm`  
 
-`systemctl restart php-fpm`  
 `systemctl restart nginx`  
    
 
