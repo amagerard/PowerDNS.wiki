@@ -1,14 +1,12 @@
+[amagerard/Home](../../TemplateVM/wiki/home)  
+### RedHat/Powerdns  
+|[1- Network](./01Network)|2- Pdns|[3- Mariadb](./03Mariadb)|[4- PowerAdmin](./04Poweradmin)|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|  
+|:---|:---|:---|:---|:---|:---|  
+|[7- GnomeShell](./07GnomeShell)|[8-Synoptic](./08Synoptic)|[09-ManageDns](./09ManageDns)|[10-Update](./10Update)||  
   
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/Powerdns  
-|[1- Network](./01Network)|2- Pdns|[3- Mariadb](./03Mariadb)|[4- PowerAdmin](./04Poweradmin)|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|      
-|:---|:---|:---|:---|:---|:---|      
-|[7- GnomeShell](./07GnomeShell)|[8-Synoptic](./08Synoptic)|[09-ManageDns](./09ManageDns)|[10-Update](./10Update)|| 
-
   
 # 2. Install pdns.  
-It is the version 4.8.3.  
+It is the version 4.8.4.  
 `dnf install pdns pdns-backend-mysql`  
   
 ## 2.1 Installation.  
@@ -18,6 +16,7 @@ Pdns is the dns server that resolves names from the `ol26modk.com` domain .
   
 Configure pdns.  
 `vi /etc/pdns/pdns.conf`  
+Uncomment the lines and disable ipv6.  
 ```  
 local-address=0.0.0.0  
 local-port=53  
@@ -32,7 +31,7 @@ Check that:
 Service to disable.  
 May already be done.  
 See the status of this services.  
-`systemctl list-unit-files --type=service | grep dnsmasq`    
+`systemctl list-unit-files --type=service | grep dnsmasq`  
 `systemctl list-unit-files --type=service | grep systemd-resolver`  
 To put a service in disable status.  
 `systemctl disable <service>`  
