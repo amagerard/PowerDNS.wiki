@@ -56,7 +56,7 @@ Restart php-fpm and nginx services.
 ## 4.3 Poweradmin.  
 ### 4.3.1 Installation.  
 Download the latest version of poweradmin from the site.  
-https://www.poweradmin.org/  
+`https://www.poweradmin.org/`  
 The version I use is V3-9-0 (Jan 15, 2025).  
 `cd /opt`  
 `wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v3.9.0.tar.gz`  
