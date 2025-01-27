@@ -29,6 +29,7 @@ I prefer change to `/var/www/html`
 Delete IPv6  et change root.  
 `vi /etc/nginx/nginx.conf`  
 ```  
+    listen 80;
   # listen       [::]:80;  
   # root         /usr/share/nginx/html;  
     root         /var/www/html;  
