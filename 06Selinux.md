@@ -12,7 +12,7 @@ See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).
 Check that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
 If not present, it will have to be installed.  
-`dnf install setroubleshoot`  
+`dnf install setroubleshoot setools-console`  
   
 Enable selinux enforcing.  
 `setenforce 1`  
