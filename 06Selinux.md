@@ -11,12 +11,15 @@ See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).
 ## 6.1 Selinux Enforcing.  
 Check that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
+`rpm -qa| grep setools-console`  
 If not present, it will have to be installed.  
 `dnf install setroubleshoot setools-console`  
   
-Enable selinux enforcing.  
-`setenforce 1`  
-  
+ selinux is permissive.  
+`getenforce` 
+```  
+Permissive  
+```  
 Stop services.  
 `systemctl stop nginx`  
 `systemctl stop mariadb`  
@@ -28,10 +31,15 @@ Stop services.
   
 Open a console as root.  
 `journalctl -f`  
+or  
+`journalctl -t setroubleshoot`  
+or  
+`journalctl | grep ausearch`  
+  
   
 Open another console as root.  
   
-#### 6.2.1 Start each service one by one and view what is displayed `journalctl -f`.  
+## 6.3 Troubleshooting alerts.  
 The log shows selinux errors and offers solution(s).  
 `systemctl start  <service>`  
 `systemctl status <service>`  
@@ -60,7 +68,8 @@ Type the answer.
 `semodule -i my-phpfpm.pp`  
   
 Restart the service as many times until you no longer have selinux alert messages.  
-  
+
+ 
 After fixing all selinux alerts.  
 Check services.  
   
@@ -74,8 +83,15 @@ Check services.
 `systemctl status pdns`  
 `systemctl start  pdns-recursor`  
 `systemctl status pdns-recursor`  
+
+But this is not enough.  
+Selinux blocks access to web applications.  
+You must redo exactly all operations on the web interface and check for selinux errors in the log.  
+
   
-#### 6.2.2 Finally, you can permanently enable selinux enforcing.  
+## 6.4  Selinux enforcing.  
+f you managed to delete all the selinux messages, I say congratulations.  
+
 Switching to selinux "enforcing".  
 `vi /etc/crontab`  
 ```  
@@ -84,26 +100,13 @@ Switching to selinux "enforcing".
 ```  
 restart your server.  
 `reboot` ou `init 6`  
+
+## 6.5 Selinux garbage files.  
+Selinux creates files that start with `my-<..> .pp`.  
+I didn't find the reason why and whose fault it is.  
+I delete all these files.  
+`cd /`  
+`find . -name my-"*".pp -exec rm {} \;`  
+
   
-## 6.3  Show selinux errors.  
-You find the selinux errors:  
-`journalctl | grep ausearch`  
-There are many because these errors are often the same.  
-  
-You must do for each error.  
-```  
-ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm  
-```  
-The answer will be.  
-```   
-******************** IMPORTANT ***********************  
-To make this policy package active, execute:  
-  
-semodule -i my-phpfpm.pp  
-```  
-Type the answer.  
-`semodule -i my-phpfpm.pp`  
-  
-To redo a clean journalctl.  
-`journalctl --user --flush --rotate --vacuum-time=1s`  
-`journalctl --flush --rotate --vacuum-time=1s`  
+
