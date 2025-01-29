@@ -90,7 +90,7 @@ You must redo exactly all operations on the web interface and check for selinux 
 
   
 ## 6.4  Selinux enforcing.  
-f you managed to delete all the selinux messages, I say congratulations.  
+If you managed to delete all the selinux messages, I say congratulations.  
 
 Switching to selinux "enforcing".  
 `vi /etc/crontab`  
