@@ -177,7 +177,7 @@ openssl req -new  -days 365 -key /etc/ssl/private/dns1.key -out /etc/ssl/certs/d
 openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/dns1.crt -in /etc/ssl/certs/dns1.csr  
 chmod 400 /etc/ssl/private/dns1.key  
 chmod 400 /etc/ssl/certs/dns1.crt  
-rm   /etc/ssl/certs/dns1.csr  
+
 ```  
 ### 4.3.5.2 htaccess  module for nginx.  
 You will be prompted for authentication to access the web page.  
