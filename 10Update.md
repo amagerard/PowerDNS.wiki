@@ -32,8 +32,9 @@ systemctl disable nginx
 ```  
 ### 10.4.2 Selinux permissive.  
 `vi /etc/crontab`  
+```  
 @reboot root setenforce 0  
-  
+```  
 ### 10.4.3 Put Cloudflare DNS.  
 `vi /etc/resolv.conf`  
 `name server  1.1.1.1 `  
