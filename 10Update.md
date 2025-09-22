@@ -135,7 +135,7 @@ Create a new `config/settings.php` file.
 `cd /var/www/html/poweradmin`   
 `php config/migrate-config.php`  
   
-Download  
+Download:  
 - poweradmin-mysql-update-to-3.9.0.sql  
 - poweradmin-mysql-update-to-4.0.0.sql  
 - poweradmin-mysql-update-to-4.1.0.sql  
