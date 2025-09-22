@@ -12,6 +12,7 @@ The procedure allows you to update:
 - Redhat 9.5 to 9.6  
 - Mariadb  11.5.2 to 12.0.2  
 - pdns  4.8.4  to 4.8.4-1  
+- pdns-recursor 4.8.9.1  
 - PHP 8.3.11  to 8.3.25  
 - Poweradmin 3.8.1 to 4.0.1   
   
