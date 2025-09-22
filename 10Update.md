@@ -118,12 +118,12 @@ group : nginx
 `systemctl restart php-fpm`  
   
 `systemctl restart nginx`  
-### 10.4.17 Install latest poweradmin - 4.1.0   
+### 10.4.17 Install latest poweradmin - 4.0.1   
 `cd /opt`  
-`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v4.1.0.tar.gz`  
-`tar xvzf v4.1.0.tar.gz`  
-`cp -R /opt/poweradmin-4.1.0 /var/www/html/`  
-`mv /var/www/html/poweradmin-4.1.0 /var/www/html/poweradmin`  
+`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v4.0.1.tar.gz`  
+`tar xvzf v4.0.1.tar.gz`  
+`cp -R /opt/poweradmin-4.0.1 /var/www/html/`  
+`mv /var/www/html/poweradmin-4.0.1 /var/www/html/poweradmin`  
 `chown -R nginx:nginx /var/www/html/poweradmin`  
 Move file install.  
 `mv /var/www/html/poweradmin/install /var/www/html/poweradmin/backup`  
@@ -135,7 +135,7 @@ Create a new `config/settings.php` file.
 `cd /var/www/html/poweradmin`   
 `php config/migrate-config.php`  
   
-Download poweradmin-mysql-update-to-4.0.0.sql and poweradmin-mysql-update-to-4.0.1.sql  from :  
+Download poweradmin-mysql-update-to-4.0.0.sql and poweradmin-mysql-update-to-4.1.0.sql  from :  
 `https://github.com/poweradmin/poweradmin/blob/master/sql/poweradmin-mysql-update-to-4.0.0.sql`  
 `https://github.com/poweradmin/poweradmin/blob/master/sql/poweradmin-mysql-update-to-4.1.0.sql`  
   
