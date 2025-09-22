@@ -139,7 +139,7 @@ Download:
 - poweradmin-mysql-update-to-3.9.0.sql  
 - poweradmin-mysql-update-to-4.0.0.sql  
 - poweradmin-mysql-update-to-4.1.0.sql  
- from :  
+from :  
 `https://github.com/poweradmin/poweradmin/blob/master/sql/poweradmin-mysql-update-to-3.9.0.sql`  
 `https://github.com/poweradmin/poweradmin/blob/master/sql/poweradmin-mysql-update-to-4.0.0.sql`  
 `https://github.com/poweradmin/poweradmin/blob/master/sql/poweradmin-mysql-update-to-4.1.0.sql`  
