@@ -125,12 +125,15 @@ group : nginx
 `cp -R /opt/poweradmin-4.0.1 /var/www/html/`  
 `mv /var/www/html/poweradmin-4.0.1 /var/www/html/poweradmin`  
 `chown -R nginx:nginx /var/www/html/poweradmin`  
+
 Move file install.  
 `mv /var/www/html/poweradmin/install /var/www/html/poweradmin/backup`  
+
 Copy your config.inc.php old version poweradmin.   
 `mkdir /var/www/html/poweradmin/inc`  
 `cp /var/www/html/poweradmin_old/inc/config.inc.php  /var/www/html/poweradmin/inc/config.inc.php`  
 `chown -R nginx:nginx /var/www/html/poweradmin/`  
+
 Create a new `config/settings.php` file.  
 `cd /var/www/html/poweradmin`   
 `php config/migrate-config.php`  
