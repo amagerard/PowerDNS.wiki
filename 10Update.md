@@ -134,22 +134,15 @@ Copy your config.inc.php old version poweradmin.
 Create a new `config/settings.php` file.  
 `cd /var/www/html/poweradmin`   
 `php config/migrate-config.php`  
-  
-Download:  
-- poweradmin-mysql-update-to-3.9.0.sql  
-- poweradmin-mysql-update-to-4.0.0.sql  
-- poweradmin-mysql-update-to-4.1.0.sql  
-from :  
-`https://github.com/poweradmin/poweradmin/blob/master/sql/poweradmin-mysql-update-to-3.9.0.sql`  
-`https://github.com/poweradmin/poweradmin/blob/master/sql/poweradmin-mysql-update-to-4.0.0.sql`  
-`https://github.com/poweradmin/poweradmin/blob/master/sql/poweradmin-mysql-update-to-4.1.0.sql`  
-  
-I copy and paste the contents of each sql file into the vi editor.   
 
-`mariadb -u root -p powerdns < poweradmin-mysql-update-to-3.9.0.sql`  
-`mariadb -u root -p powerdns < poweradmin-mysql-update-to-4.0.0.sql`  
-`mariadb -u root -p powerdns < poweradmin-mysql-update-to-4.1.0.sql`  
-  
+Update the database.  
+`cd /var/www/html/poweradmin`   
+`mariadb -u root -p powerdns < sql/poweradmin-mysql-update-to-3.9.0.sql` 
+`mariadb -u root -p powerdns < sql/poweradmin-mysql-update-to-4.0.0.sql`  
+
+Updates can also be found from.  
+`https://github.com/poweradmin/poweradmin/blob/master/sql/`    
+   
 ### 10.4.18 Restart  mariadb, php and nginx.  
 `systemctl restart mariadb`  
 `systemctl restart php`  
