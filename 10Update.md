@@ -137,8 +137,8 @@ Create a new `config/settings.php` file.
 
 Update the database.  
 `cd /var/www/html/poweradmin`   
-`mariadb -u root -p powerdns < sql/poweradmin-mysql-update-to-3.9.0.sql` 
-`mariadb -u root -p powerdns < sql/poweradmin-mysql-update-to-4.0.0.sql`  
+`mariadb -u root -p powerdns < sql/poweradmin-mysql-update-to-3.9.0.sql`   
+`mariadb -u root -p powerdns < sql/poweradmin-mysql-update-to-4.0.0.sql`    
 
 Updates can also be found from.  
 `https://github.com/poweradmin/poweradmin/blob/master/sql/`    
