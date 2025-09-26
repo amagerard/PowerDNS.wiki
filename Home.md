@@ -5,7 +5,7 @@ powerdns-recursor is cache server.
 Poweradmin is a friendly web-based DNS administration tool for PowerDNS server.  
   
   
-[PowerDns](../../TemplateVM/wiki/home)  
+[Home](../../TemplateVM/wiki/home)  
 ### RedHat/Powerdns  
 |[1- Network](./01Network)|[2- Pdns](./02Pdns)|[3- Mariadb](./03Mariadb)|[4- PowerAdmin](./04Poweradmin)|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|  
 |:---|:---|:---|:---|:---|:---|  
