@@ -17,11 +17,11 @@ Instead of uninstalling Gnome Shell you can only stop the GUI from launching.
 `systemctl set-default multi-user.target`  
   
 Disable web console.  
-`systemctl disable --now cockpit.socket`  
-`systemctl mask cockpit.socket`  
-  
-`reboot`  
-  
+`systemctl stop cockpit`  
+`systemctl disable --now  cockpit.socket`  
+`dnf remove  cockpit  cockpit-system cockpit-ws cockpit-storaged cockpit-podman ` 
+`reboot` 
+
 If you want to remove Gnome Shell.  
  `dnf groupremove  'Server with GUI'`  
   
