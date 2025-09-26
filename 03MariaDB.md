@@ -1,5 +1,5 @@
 [HOME](../../TemplateVM/wiki/home)  
-### RedHat/Powerdns  
+### RedHat9/Powerdns  
   
 |[1- Network](./01Network)|[2- Pdns](./02Pdns)|3- Mariadb|[4- PowerAdmin](./04Poweradmin)|[5- PdnsRecursor](./05PdnsRecursor)|[6- Selinux](./06Selinux)|  
 |:---|:---|:---|:---|:---|:---|  
