@@ -7,7 +7,7 @@
 # 10 Update.  
   
 ## 10.4 Updated September 22, 2025 (with nginx).  
-This follows a preceding installation with a  VM Template Alamlinux 9.5  
+This follows a preceding installation with a  VM Template RedHat 9.5  
 The procedure allows you to update:  
 - Redhat 9.5 to 9.6  
 - Mariadb  11.5.2 to 12.0.2  
