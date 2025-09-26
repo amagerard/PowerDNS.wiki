@@ -27,8 +27,8 @@
                                                                                       Redirect to ol26modk.com port 8669 to localhost  
                                                                                       Redirect to dw.learn.lan  port 53 to  Thot
                                                                                       Redirect default port 53  to 1.1.1.1  
-                             |----------------------------- Hypervisor ----------------------------------------------------|  
-Updated February 25, 2025.  
+                             |----------------------------- Hypervisor   Proxmox -----------------------------------------------------|  
+Updated September 26, 2025.  
 ```  
   
   
