@@ -10,7 +10,7 @@
   
 ## 1.1 Prerequisites.  
 The VM PowerDns is a TemplateVM clone.  
-See the installation of [TemplateVM](../../TemplateVM/wiki/01Installation).  
+See the installation of [TemplateVM](../../TemplateVM/wiki/101Installation).  
 The status of selinux is 'permissive'.  
 `vi /etc/crontab`  
 ```  
