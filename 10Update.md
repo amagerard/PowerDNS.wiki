@@ -14,7 +14,7 @@ The procedure allows you to update:
 - pdns  4.8.4  to 4.8.4-1  
 - pdns-recursor 4.8.9.1  
 - PHP 8.3.11  to 8.4.12  
-- Poweradmin 3.8.1 to 4.0.1   
+- Poweradmin 3.9.3 to 4.0.1   
   
 __Warnings__  
 You absolutely must back up your database.  
