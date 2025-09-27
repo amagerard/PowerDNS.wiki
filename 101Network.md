@@ -12,9 +12,9 @@
 The VM PowerDns is a TemplateVM clone.  
 See the installation of [TemplateVM](../../TemplateVM/wiki/101Installation).  
 The status of selinux is 'permissive'.  
-`vi /etc/crontab`  
+`getenforce`  
 ```  
-@reboot root setenforce 0  
+Permissive  
 ```  
   
 ```  
