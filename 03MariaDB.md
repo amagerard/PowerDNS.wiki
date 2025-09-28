@@ -201,5 +201,14 @@ gmysql Connection successful. Connected to database 'powerdns' on '127.0.0.1'
 ## 3.5 MariadB backup.  
 Save the powerdns database.  
 `mariadb-dump -u root  -p powerdns   > backup_powerdns.sql`  
+Save only data.  
+`mariadb-dump -u root -p  --no-create-db --no-create-info powerdns  > powerdns_data.sql`  
 Restore the powerdns database.  
 `mariadb -u root -p powerdns < backup_powerdns.sql`  
+Restore only date.  
+`mariadb -u root -p powerdns < backup_powerdns_data.sql`  
+  
+Change password.   
+`mariadb -u root -p mysql`  
+`MariaDB [mysql]> select user,host,password from mysql.user;`  
+`alter user 'username'@'localhost' identified by 'NewPassword';`  
