@@ -49,7 +49,7 @@ Reload privilege tables now? [Y/n] y
  ... Success!  
 ```  
 Change password for `root@localhost`.  
-`mariadb -u root -p mysql` 
+`mariadb -u root -p mysql`   
 Enter.  
 `MariaDB [mysql]> alter user 'root'@'localhost' identified by 'XTG56AB50!';`  
 `exit`  
