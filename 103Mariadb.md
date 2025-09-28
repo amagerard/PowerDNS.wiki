@@ -220,7 +220,7 @@ Save only data.
 Restore the powerdns database.  
 `mariadb -u root -p powerdns < backup_powerdns.sql`  
 Restore only date.  
-`mariadb -u root -p powerdns < powerdns_data.sql`  
+`mariadb -u root -p powerdns < backup_powerdns_data.sql`  
   
 Change password.   
 `mariadb -u root -p mysql`  
