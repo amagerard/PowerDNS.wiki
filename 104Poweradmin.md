@@ -341,8 +341,8 @@ http {
     server_name  dns1.ol26modk.com;  
     root         /var/www/html;  
 #  
-         ssl_certificate "/etc/ssl/certs/dns1-mldsa.crt";  
-         ssl_certificate_key "/etc/ssl/private/dns1-mldsa.key";  
+         ssl_certificate "/etc/ssl/certs/dns1-ecc.crt";  
+         ssl_certificate_key "/etc/ssl/private/dns1-ecc.key";  
          ssl_protocols    TLSv1.2 TLSv1.3;  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
