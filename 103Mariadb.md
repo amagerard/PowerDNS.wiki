@@ -48,8 +48,13 @@ Remove test database and access to it? [Y/n] y
 Reload privilege tables now? [Y/n] y  
  ... Success!  
 ```  
+Change password for `root@localhost`.  
+`mariadb -u root -p mysql` 
+Enter.  
+`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'XTG56AB50!';`  
+`exit`  
   
-## 3.2 Create powerdns database.  
+## 3.2 Create powerdns database.  Change password for
 Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d  
 `mariadb -u root -e "create database powerdns;"`  
   
