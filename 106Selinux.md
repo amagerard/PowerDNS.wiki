@@ -44,7 +44,7 @@ or
   
 Open another console as root.  
   
-## 6.3 Troubleshooting alerts.  
+## 6.3 Troubleshooting alerts (2).  
 The log shows selinux errors and offers solution(s).  
 `systemctl start  <service>`  
 `systemctl status <service>`  
@@ -115,8 +115,18 @@ restart your server.
 `reboot` ou `init 6`  
   
 ## 6.5 Selinux garbage files.  
-Selinux creates files that start with `my-<..> .pp`.  
-I didn't find the reason why and whose fault it is.  
-I delete all these files.  
+It's a good idea to create a folder in your user home and locate to it.  
+The ausearch commands generate my-xxx.pp or my-xxx.te files, or some other extensions.    
+This will make it easier to delete them.   
+
+Otherwise to find these files.  
+
 `cd /`  
+
+`find . -name my-"*"`  
+
+Only delete files ending with pp or te.  
+It is possible that there are other extensions with 2 letters.  
+
 `find . -name my-"*".pp -exec rm {} \;`  
+  
