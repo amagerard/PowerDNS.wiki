@@ -32,7 +32,7 @@ Clean journalctl.
 `journalctl --user --flush --rotate --vacuum-time=1s`  
 `journalctl --flush --rotate --vacuum-time=1s`  
   
- ## 6.2 Manage Selinux.  
+## 6.2 Manage Selinux.  
 You need 2 consoles as root.
   
 Open the first console as root.  
