@@ -35,6 +35,5 @@ If the groups are not installed, you must reinstall them.
 Remove firewalld if you use ufw.  
 `dnf remove firewalld`  
   
-Reinstall the missing packages.  
-`dnf install setroubleshoot wget open-vm-tools`  
+
   
