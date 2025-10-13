@@ -32,17 +32,18 @@ Clean journalctl.
 `journalctl --user --flush --rotate --vacuum-time=1s`  
 `journalctl --flush --rotate --vacuum-time=1s`  
   
- ## 6.2 Troubleshooting alerts.  
+ ## 6.2 Manage Selinux.  
+You need 2 consoles as root.
   
-Open a console as root.  
+Open the first console as root.  
 `journalctl -f`  
 or  
 `journalctl -t setroubleshoot`  
 or  
 `journalctl | grep ausearch`  
   
-  
-Open another console as root.  
+Open the second console as root.  
+You launch the selinux commands.  
   
 ## 6.3 Troubleshooting alerts (2).  
 The log shows selinux errors and offers solution(s).  
