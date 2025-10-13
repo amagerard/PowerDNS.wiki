@@ -27,17 +27,19 @@ Stop services.
 `systemctl stop pdns`  
 `systemctl stop pdns-recursor`  
   
- ## 6.2 Troubleshooting alerts.  
+ ## 6.2 Manage selinux.  
   
-Open a console as root.  
+You need 2 consoles as root.
+  
+Open the first console as root.  
 `journalctl -f`  
 or  
 `journalctl -t setroubleshoot`  
 or  
 `journalctl | grep ausearch`  
   
-  
-Open another console as root.  
+Open the second console as root.  
+You launch the selinux commands.  
   
 ## 6.3 Troubleshooting alerts.  
 The log shows selinux errors and offers solution(s).  
