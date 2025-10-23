@@ -6,10 +6,12 @@
   
   
 # 7. Gnome-Shell.  
+
 If you have set up the Gnome PowerShell graphics interface.  
 See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
   
 Uninstalling GnomeShell.  
+
 Restart without the graphical interface.  
 `systemctl set-default multi-user.target`  
 `reboot`  
@@ -25,4 +27,4 @@ Remove Firewalld.
 `dnf remove firewalld`  
   
 Reinstall the missing packages.  
-`dnf install setroubleshoot setools-console  wget open-vm-tools`  
+`dnf install setroubleshoot setools-console  wget `  
