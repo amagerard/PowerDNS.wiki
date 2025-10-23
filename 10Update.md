@@ -13,7 +13,7 @@ The procedure allows you to update:
 - Mariadb  11.5.2 to 12.0.2  
 - pdns  4.8.4  to 4.8.4-1  
 - pdns-recursor 4.8.9.1  
-- PHP 8.3.11  to 8.4.12  
+- PHP 8.3.11  to 8.4.14-1  
 - Poweradmin 3.9.3 to 4.0.1   
   
 __Warnings__  
@@ -91,14 +91,14 @@ View by nslookup.
 `nslookup google.com`  
 ### 10.4.15 Install php.  
 PHP installation from the remi repository.  
-`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.5.rpm`  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.6.rpm`  
 Choose php version 8.4  
 PHP module flow reset.  
 `dnf module reset php`  
 Enable PHP module stream: REMI-8.4.  
 `dnf module enable php:remi-8.4`  
 Install php packages.  
-`dnf install php-common php-pdo php-cli php-fpm php-mbstring php-opcache php-xml php  php-mysqlnd php-gd php-intl`  
+`dnf install php-common php-pdo php-cli php-fpm php-mbstring php-opcache php-xml php  php-mysqlnd php-gd php-intl php-cli`  
 Start the php-fpm service.  
 `systemctl start php-fpm`  
 ### 10.4.16 Replace php configuration for nginx.  
