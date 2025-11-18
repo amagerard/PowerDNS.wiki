@@ -7,7 +7,7 @@
   
 ## 5. Pdns-recursor.  
 __Warning__  
-Wednesday, September 24, pdns-recursor does not exist in the epel 10 repositories.  
+Wednesday, September 24,2025, pdns-recursor does not exist in the epel 10 repositories.  
 I use the  version 5.3.   
   
 ### 5.1  Principle.  
