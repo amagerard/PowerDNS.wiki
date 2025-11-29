@@ -221,9 +221,9 @@ This is an old poweradmin 3 version.
 ## 4.3.5  Nginx ssl.  
 ### 4.3.5.1 Create certificates.  
 I need:  
-/etc/ssl/certs/dns1-mldsa.crt (to be created).  
-/etc/ssl/certs/CA-mldsa.crt  (already exists).  
-/etc/ssl/private/dns-mldsa.key (to be created).  
+/etc/ssl/certs/dns1-ecc.crt (to be created).  
+/etc/ssl/certs/CA-ecc.crt  (already exists).  
+/etc/ssl/private/dns-ecc.key (to be created).  
 Repeat the [TemplateVM/certificate chapter 6.3.2](../../TemplateVM/wiki/106Certificates) procedure to create dns1.key and dns1-mldsa.crt.  
 ```  
 cp /etc/pki/tls/openssl.cnf_ecc /etc/pki/tls/openssl.cnf  
