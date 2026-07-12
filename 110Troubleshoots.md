@@ -6,6 +6,23 @@
  
   
 # 10 Troubleshoots.  
+## 10.6 July 12,2026 RedHat 10.  
+Update to 10.2 RedHat.  
+Pdns-recursor exist in the epel10 repositories.  
+
+The procedure allows you to update:  
+- Redhat 10.0 to 10.2  
+- Mariadb 12.0.2 to  12.3.2-1 
+- pdns  4.9.8.1  to  5.0.6-1 
+- pdns-recursor 5.3.0 to  5.4.3-1 
+- PHP 8.4.13 to  8.4.23-1
+- Poweradmin 4.0.1   
+
+Follow procedure 10.4, except for:
+- Poweradmin
+
+Remi's version is remi-release-10.1-3.el10.   
+
 ## 10.5 September 26,2025 RedHat 10.  
 Installation from the RedHat 10 template.  
 Pdns-recursor does not exist in the epel10 repositories.  
