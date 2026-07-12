@@ -6,9 +6,9 @@
   
   
 ## 5. Pdns-recursor.  
-__Warning__  
-Wednesday, September 24,2025, pdns-recursor does not exist in the epel 10 repositories.  
-I use the  version 5.3.   
+
+Pdns-recursor is found in epel-release.  
+
   
 ### 5.1  Principle.  
 Pdns does not allow redirection for other domains.  
@@ -18,13 +18,8 @@ Pdns-recursor responds to all dns requests on port 53.
 If these requests concern the `ol26modk.com` domain , pdns-recursor redirects these requests on port 8669 to pdns.  
 For other domains pdns-recursor redirects these requests to another dns server.  
 ### 5.2 Installation.  
-Download pdns-recursor-5.  
-`cd /tmp`  
-`wget https://repo.powerdns.com/centos/x86_64/10/rec-53/pdns-recursor-5.3.0-1pdns.el10.x86_64.rpm`  
-Install dependencies.  
-`dnf install boost-context  boost-filesystem  net-snmp-agent-libs`  
-Install the package.  
-`rpm -ivh pdns-recursor-5.3.0-1pdns.el10.x86_64.rpm`  
+`dnf install epel-release`  
+`dnf install pdns-recursor`  
 ### 5.3 Pdns.  
 Pdns configuration to listen on port 8669.  
 `vi /etc/pdns/pdns.conf`  
@@ -41,7 +36,7 @@ local-port=8669
 __Warning__  
 The configuration file has changed.  
 It is in the form of yaml.  
-It is possible to convert an old recursor.conf configuration file with the command "rec_control show-yaml recursor.conf".  
+It is possible to convert an old recursor.conf (pdns-recursor 4.8.9) configuration file with the command "rec_control show-yaml recursor.conf".  
   
 `mv /etc/pdns-recursor/recursor.conf  /etc/pdns-recursor/recursor.conf_ori`  
 `vi /etc/pdns-recursor/recursor.conf`  
