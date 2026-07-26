@@ -219,7 +219,7 @@ Save only data.
 `mariadb-dump -u root -p  --no-create-db --no-create-info powerdns  > backup_powerdns_data.sql`  
 Restore the powerdns database.  
 `mariadb -u root -p powerdns < backup_powerdns.sql`  
-Restore only date.  
+Restore only data.  
 `mariadb -u root -p powerdns < backup_powerdns_data.sql`  
   
 Change password.   
