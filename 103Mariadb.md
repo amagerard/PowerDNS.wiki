@@ -13,7 +13,10 @@ Mariadb update added to the repositories.
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
   
 The mariadb-masxcale url is out of service.  
-Put enabled = 0 .   
+On July 26, 2026, with RedHat version 10.2, it is no longer necessary to modify the repositories.     
+But if it happens again, do the following.  
+
+Put enabled = 0 .     
 `vi /etc/yum.repos.d/mariadb.repo`  
 ```  
 [mariadb-maxscale]  
@@ -48,7 +51,7 @@ Remove test database and access to it? [Y/n] y
 Reload privilege tables now? [Y/n] y  
  ... Success!  
 ```  
-Change password for `root@localhost`.  
+Root password required.    
 `mariadb -u root -p mysql`   
 Enter.  
 `MariaDB [mysql]> alter user 'root'@'localhost' identified by 'XTG56AB50!';`  
