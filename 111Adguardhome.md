@@ -242,7 +242,7 @@ __Return to root__.
 __Stop service AdGuardHome__.  
 `systemctl stop AdGuardHome`  
   
-__Log in to adguard_.  
+__Log in to adguard__.  
 `su - adguard`  
   
 __Decompress AdGuardHome__.  
