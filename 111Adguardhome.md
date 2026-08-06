@@ -246,6 +246,7 @@ __Log in to adguard__.
 `su - adguard`  
   
 __Decompress AdGuardHome__.  
+`cd update`  
 `tar xvzf AdGuardHome_linux_amd64.tar.gz`  
   
 __Move all files__.  
@@ -258,6 +259,7 @@ __Exit adguard__.
 __Return to root__.  
 __Run  AdGuardHome  manually__.  
 `/opt/AdGuardHome/run.sh`  
+`Ctrl C`to stop.   
   
 __Change the owner of AdGuardHome.yaml__.  
 `chown adguard:adguard /opt/AdGuardHome/AdGuardHome.yaml`  
