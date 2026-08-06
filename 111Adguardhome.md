@@ -8,6 +8,8 @@
   
 Install Adguard Home if you don't like ads or prohibited websites.  
   
+## 11.1 Install.  
+  
 __Create an AdGuard user__.  
 `groupadd adguard`  
 `useradd  -g adguard  -d /opt/AdGuardHome adguard`  
@@ -76,6 +78,12 @@ But first you need to open the firewall.
   
 And also redirect DNS queries to AdGuardHome.  
 That's the role of pdns-redirector.  
+  
+DNS requests that are not for the `ol26modk.com` domain are forwarded to 1.1.1.1.  
+From now on, DNS requests not belonging to the `ol26modk.com` domain will be forwarded to port 5345.  
+Port 5345 is the port AdGuard Home uses to listen for DNS requests.  
+You will need to change the port to 5345 in the AdGuard Home configuration.  
+  
 `vi /etc/pdns-recursor/recursor.conf`  
   
 ```  
@@ -105,6 +113,35 @@ You must change :
 - DNS listen port as : 5345  
 - give a username and password  
   
+`more /opt/AdGuardHome/AdGuardHome.yaml`  
+```  
+http:  
+  pprof:  
+    port: 6060  
+    enabled: false  
+  doh:  
+    routes:  
+      - GET /dns-query  
+      - POST /dns-query  
+      - GET /dns-query/{ClientID}  
+      - POST /dns-query/{ClientID}  
+    insecure_enabled: false  
+  address: 0.0.0.0:3001  
+  session_ttl: 30d  
+users:  
+  - name: teacher  
+    password: $2a$10$PvU/TllJfI5uNfKph/E2lu1agvqOrVvFAhEQ03JDRuzcz4EGl5w4O  
+auth_attempts: 5  
+block_auth_min: 15  
+http_proxy: ""  
+language: ""  
+theme: auto  
+dns:  
+  bind_hosts:  
+    - 0.0.0.0  
+  port: 5345  
+```  
+  
 Return to the server for stop AdGuardHome.  
 `CTRL + c ` for exit.  
   
@@ -116,24 +153,24 @@ Start the AdGuardHome service.
 Open AdGuardHome.  
 `http://192.168.90.41:3001`  
   
-__Open AdguardHome to https__.  
+## 11.2 Open AdguardHome to https.  
   
 Port 443 is already in use by poweradmin.  
 This will be port 448 for HTTPS.  
   
 You must have:  
-- CA authority.  
-- srv certificates.  
+- CA authority (already exists)  
+- srv certificates (already exists).  
   
-Go to [6.2.1.1 Generate RSA CA Authority .](../../TemplateVM/wiki/106Certificates)  
-Go to [6.3.1 Generate RSA srv1 certificates . ](../../TemplateVM/wiki/106Certificates)  
+Go to [6.2.2 Generate ECC CA Authority .](../../TemplateVM/wiki/106Certificates)  
+Go to [6.3.2 Generate ECC srv1 certificates . ](../../TemplateVM/wiki/106Certificates)  
   
 Give permission to adguard.  
-`setfacl  -m u:adguard:rx  /etc/pki/tls/certs/CA.crt`  
-`setfacl  -m u:adguard:rx  /etc/pki/tls/certs/srv1.crt`  
+`setfacl  -m u:adguard:rx  /etc/pki/tls/certs/CA-ecc.crt`  
+`setfacl  -m u:adguard:rx  /etc/pki/tls/certs/srv1-ecc.crt`  
   
-`setfacl  -m u:adguard:rx  /etc/pki/tls/private/CA.key`  
-`setfacl  -m u:adguard:rx  /etc/pki/tls/private/srv1.key`  
+`setfacl  -m u:adguard:rx  /etc/pki/tls/private/CA-ecc.key`  
+`setfacl  -m u:adguard:rx  /etc/pki/tls/private/srv1-ec.key`  
   
 Log in to adguard.  
 `su - adguard`  
@@ -151,17 +188,88 @@ tls:
   allow_unencrypted_doh: false  
   certificate_chain: ""  
   private_key: ""  
-  certificate_path: /etc/pki/tls/certs/srv1.crt  
-  private_key_path: /etc/pki/tls/private/srv1.key  
+  certificate_path: /etc/pki/tls/certs/srv1-ecc.crt  
+  private_key_path: /etc/pki/tls/private/srv1-ecc.key  
   strict_sni_check: false  
 ```  
-Exit the AdGuard user.  
+Exit the adguard user.  
 `exit`  
   
-Open port 448 in the firewall.  
-`ufw allow in from any to any port 448`  
+Open port 448 in the firewall only to those you trust.  
+  
+Add ADGUARD  app.  
+`vi /etc/ufw/applications.d/ufw-custom`  
+  
+```  
+[ADGUARD]  
+title=adguard  
+description=adguard  
+ports=448/tcp  
+```  
+Add the rule.  
+`ufw allow in  from  192.168.80.0/29 to any  app adguard `  
+  
+Close port 3000:3001.  
+`ufw status numbered`  
+```  
+[12] 3000:3001/tcp              ALLOW IN    Anywhere  
+```  
+`ufw delete 12`  
   
 `systemctl restart AdGuardHome`  
   
 Open AdguardHome to https:  
 `https:192.168.90.41:448`  
+  
+## 11.3 Update.  
+  
+__Log in to adguard__.  
+`su - adguard`  
+  
+__Create update folder__.  
+`mkdir update`  
+  
+__Download the latest version of AdGuardHome__.  
+  
+cd `update`  
+`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.78/AdGuardHome_linux_amd64.tar.gz`  
+  
+__Exit adguard__.  
+  
+`exit`  
+  
+__Return to root__.  
+__Stop service AdGuardHome__.  
+`systemctl stop AdGuardHome`  
+  
+__Log in to adguard_.  
+`su - adguard`  
+  
+__Decompress AdGuardHome__.  
+`tar xvzf AdGuardHome_linux_amd64.tar.gz`  
+  
+__Move all files__.  
+`cd ./AdGuardHome`  
+`mv * ../..`  
+  
+__Exit adguard__.  
+`exit`  
+  
+__Return to root__.  
+__Run  AdGuardHome  manually__.  
+`/opt/AdGuardHome/run.sh`  
+  
+__Change the owner of AdGuardHome.yaml__.  
+`chown adguard:adguard /opt/AdGuardHome/AdGuardHome.yaml`  
+  
+__Restart the AdGuardHome service__.  
+`systemctl restart AdGuardHome`  
+  
+__Check the status__.  
+`systemctl status   AdGuardHome`  
+  
+__Check the listening port__  
+`netstat -plnt  | grep AdGuardHome`  
+```  
+tcp6       0      0 :::448       :::*       LISTEN      3041/AdGuardHome  
+```  
