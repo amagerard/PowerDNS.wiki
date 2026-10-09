@@ -18,7 +18,7 @@ __Log in to adguard__.
 `su - adguard`  
   
 __Download the latest version of AdGuardHome__.  
-`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.71/AdGuardHome_linux_amd64.tar.gz`  
+`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.79/AdGuardHome_linux_amd64.tar.gz`  
   
 __Decompress AdGuardHome__.  
 `tar xvzf AdGuardHome_linux_amd64.tar.gz -C /opt`  
@@ -232,7 +232,7 @@ __Create update folder__.
 __Download the latest version of AdGuardHome__.  
   
 cd `update`  
-`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.78/AdGuardHome_linux_amd64.tar.gz`  
+`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.79/AdGuardHome_linux_amd64.tar.gz`  
   
 __Exit adguard__.  
   
