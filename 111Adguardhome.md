@@ -245,7 +245,7 @@ __Stop service AdGuardHome__.
 __Log in to adguard__.  
 `su - adguard`  
   
-__Decompress AdGuardHome__.  
+__Extract AdGuardHome__.  
 `cd update`  
 `tar xvzf AdGuardHome_linux_amd64.tar.gz`  
   
