@@ -232,7 +232,7 @@ __Create update folder__.
 __Download the latest version of AdGuardHome__.  
   
 cd `update`  
-`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.79/AdGuardHome_linux_amd64.tar.gz`  
+`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.80/AdGuardHome_linux_amd64.tar.gz`  
   
 __Exit adguard__.  
   
