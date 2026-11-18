@@ -224,7 +224,7 @@ Open AdguardHome to https:
 __Change dns settings for France__.   
 Remove all quad9.  
 
-Change to dns upstream   
+Change dns upstream   
 ``` 
 https://dns.adguard-dns.com/dns-query   
 https://cloudflare-dns.com/dns-query    
