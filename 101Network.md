@@ -86,7 +86,7 @@ RedHat may ask you to make a new subscription.
   
 ## 1.4 Firewall.  
 Take over the rules of the TemplateVM firewall.  
-See [Firewall configuration](../../TemplateVM/wiki/03Firewall)  
+See [Firewall configuration](../../TemplateVM/wiki/103Firewall)  
 Add rules.  
   ```  
   ufw allow 'DNS'  
