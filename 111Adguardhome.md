@@ -220,6 +220,21 @@ Close port 3000:3001.
   
 Open AdguardHome to https:  
 `https:192.168.90.41:448`  
+
+--Change dns settings for France__.   
+Remove all quad9.  
+
+Change to dns upstream   
+``` 
+https://dns.adguard-dns.com/dns-query   
+https://cloudflare-dns.com/dns-query    
+```   
+Change Bootstrap DNS servers.  
+```  
+1.1.1.1  
+2606:4700:4700::1111  
+2606:4700:4700::1001  
+```   
   
 ## 11.3 Update.  
   
