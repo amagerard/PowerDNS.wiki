@@ -59,13 +59,13 @@ Enter.
   
 ## 3.2 Create powerdns database.  Change password for
 Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d  
-`mariadb -u root -e "create database powerdns;"`  
+`mariadb -u root -p -e "create database powerdns;"`  
   
-`mariadb -u root -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
+`mariadb -u root -p -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
   
-`mariadb -u root -e "grant all privileges on *.* to adminpdns@localhost;"`  
+`mariadb -u root -p -e "grant all privileges on *.* to adminpdns@localhost;"`  
   
-`mariadb -u root -e "flush privileges;"`  
+`mariadb -u root -p -e "flush privileges;"`  
   
 ## 3.4 Populate the powerdns database.  
   
