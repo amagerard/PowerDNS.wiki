@@ -222,6 +222,8 @@ Open AdguardHome to https:
 `https:192.168.90.41:448`  
 
 __Change dns settings for France__.   
+(prohibited, November 24, 2026 )   
+
 Remove all quad9.  
 
 Change dns upstream   
