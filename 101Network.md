@@ -1,7 +1,7 @@
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
-|1- Network|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|[5- PdnsRecursor](./105PdnsRecursor)|[6- Selinux](./106Selinux)|   
-|:---|:---|:---|:---|:---|:---|   
+|1- Network|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|[5- PdnsRecursor](./105PdnsRecursor)|[6- Selinux](./106Selinux)|  
+|:---|:---|:---|:---|:---|:---|  
 |[7- GnomeShell](./107GnomeShell)|[8-Synoptic](./108Synoptic)|[09-ManageDns](./109ManageDns)|[10-Troubleshoots](./110Troubleshoots)|[11-Adguardhome](./111Adguardhome)|  
   
   
@@ -18,14 +18,14 @@ Permissive
 ```  
   
 ```  
-September 26 ,2025.  
-This is  the RedHat version 10  
-pdns-4.9.8  
-pdns-recursor 5.3.0-1  
-MariaDB-server 12.0.2-1  
-php 8.4.13-1  
-poweradmin 4.0.1  
-nginx 1.26.3-1   
+November 18  ,2026.  
+- Redhat 10.3  
+- Mariadb 12.3.4  
+- pdns  5.0.7-1  
+- pdns-recursor 5.4.9-1  
+- PHP 8.6  
+- Poweradmin 4.4.3  
+- AdGuarHome 1.0.0  
 ```  
   
 ## 1.2 Precaution.  
@@ -106,7 +106,6 @@ To                         Action      From
 80,443/tcp (WWW Full)      ALLOW IN    Anywhere  
   
 123/udp (NTP2)             ALLOW OUT   Anywhere  
-25/tcp (SMTP)              ALLOW OUT   Anywhere  
 587/tcp (SMTP TLS)         ALLOW OUT   Anywhere  
 465/tcp (SMTP SSL)         ALLOW OUT   Anywhere  
 143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
@@ -117,3 +116,7 @@ To                         Action      From
 ```  
 Restart Dns1 server.  
 `reboot` or `init6`  
+
+  
+  
+  
