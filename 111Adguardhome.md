@@ -1,3 +1,4 @@
+
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
 |[1- Network](./101Network)|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|[5- PdnsRecursor](./105PdnsRecursor)|[6- Selinux](./106Selinux)|  
@@ -8,7 +9,15 @@
   
 Install Adguard Home if you don't like ads or prohibited websites.  
   
+Do not install AdGuard Home on a DNS server.  
+For test platform only.  
+  
+The web interface for AdGuard Home V1.0.0 has been completely updated to look cleaner, more modern, and fully aligned with the rest of the AdGuard ecosystem.  
+`https://github.com/AdguardTeam/AdGuardHome/releases/`  
+  
 ## 11.1 Install.  
+  
+Not be root.  
   
 __Create an AdGuard user__.  
 `groupadd adguard`  
@@ -18,7 +27,7 @@ __Log in to adguard__.
 `su - adguard`  
   
 __Download the latest version of AdGuardHome__.  
-`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.79/AdGuardHome_linux_amd64.tar.gz`  
+`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.0/AdGuardHome_linux_amd64.tar.gz`  
   
 __Decompress AdGuardHome__.  
 `tar xvzf AdGuardHome_linux_amd64.tar.gz -C /opt`  
@@ -113,34 +122,9 @@ You must change :
 - DNS listen port as : 5345  
 - give a username and password  
   
+From another SSH console.  
+See the AdGuardHome.yaml configuration.  
 `more /opt/AdGuardHome/AdGuardHome.yaml`  
-```  
-http:  
-  pprof:  
-    port: 6060  
-    enabled: false  
-  doh:  
-    routes:  
-      - GET /dns-query  
-      - POST /dns-query  
-      - GET /dns-query/{ClientID}  
-      - POST /dns-query/{ClientID}  
-    insecure_enabled: false  
-  address: 0.0.0.0:3001  
-  session_ttl: 30d  
-users:  
-  - name: teacher  
-    password: $2a$10$PvU/TllJfI5uNfKph/E2lu1agvqOrVvFAhEQ03JDRuzcz4EGl5w4O  
-auth_attempts: 5  
-block_auth_min: 15  
-http_proxy: ""  
-language: ""  
-theme: auto  
-dns:  
-  bind_hosts:  
-    - 0.0.0.0  
-  port: 5345  
-```  
   
 Return to the server for stop AdGuardHome.  
 `CTRL + c ` for exit.  
@@ -162,15 +146,18 @@ You must have:
 - CA authority (already exists)  
 - srv certificates (already exists).  
   
-Go to [6.2.2 Generate ECC CA Authority .](../../TemplateVM/wiki/106Certificates)  
-Go to [6.3.2 Generate ECC srv1 certificates . ](../../TemplateVM/wiki/106Certificates)  
+Go to [6.2.1 Generate ECC CA Authority .](../../TemplateVM/wiki/106Certificates)  
+Go to [6.3.1 Generate ECC srv1 certificates . ](../../TemplateVM/wiki/106Certificates)  
   
 Give permission to adguard.  
 `setfacl  -m u:adguard:rx  /etc/pki/tls/certs/CA-ecc.crt`  
 `setfacl  -m u:adguard:rx  /etc/pki/tls/certs/srv1-ecc.crt`  
   
 `setfacl  -m u:adguard:rx  /etc/pki/tls/private/CA-ecc.key`  
-`setfacl  -m u:adguard:rx  /etc/pki/tls/private/srv1-ec.key`  
+`setfacl  -m u:adguard:rx  /etc/pki/tls/private/srv1-ecc.key`  
+  
+Stop the AdGuard Home service.  
+`systemctl stop AdGuardHome`  
   
 Log in to adguard.  
 `su - adguard`  
@@ -212,31 +199,38 @@ Add the rule.
 Close port 3000:3001.  
 `ufw status numbered`  
 ```  
-[12] 3000:3001/tcp              ALLOW IN    Anywhere  
+[11] 3000:3001/tcp              ALLOW IN    Anywhere  
 ```  
-`ufw delete 12`  
+`ufw delete 11`  
   
-`systemctl restart AdGuardHome`  
+Do not restart the AdGuard Home service.  
+`systemctl start AdGuardHome`  
+  
   
 Open AdguardHome to https:  
-`https:192.168.90.41:448`  
-
-__Change dns settings for France__.   
-(prohibited, November 24, 2026 )   
-
+`https://192.168.90.41:448`  
+  
+  
+__Warning__.  
+The error message on the certificate.  
+"certificates has no IP addresses; DNS-over-TLS won't be advertised via DDR".  
+In most configurations, you can safely disregard it.  
+  
+__Change dns settings for France__.  
+(prohibited, November 24, 2026 )  
 Remove all quad9.  
-
-Change dns upstream   
-``` 
-https://dns.adguard-dns.com/dns-query   
-https://cloudflare-dns.com/dns-query    
-```   
+  
+Change dns upstream  
+```  
+https://dns.adguard-dns.com/dns-query  
+https://cloudflare-dns.com/dns-query  
+```  
 Change Bootstrap DNS servers.  
 ```  
 1.1.1.1  
 2606:4700:4700::1111  
 2606:4700:4700::1001  
-```   
+```  
   
 ## 11.3 Update.  
   
@@ -249,7 +243,7 @@ __Create update folder__.
 __Download the latest version of AdGuardHome__.  
   
 cd `update`  
-`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.80/AdGuardHome_linux_amd64.tar.gz`  
+`wget -c https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.0/AdGuardHome_linux_amd64.tar.gz`  
   
 __Exit adguard__.  
   
@@ -276,7 +270,7 @@ __Exit adguard__.
 __Return to root__.  
 __Run  AdGuardHome  manually__.  
 `/opt/AdGuardHome/run.sh`  
-`Ctrl C`to stop.   
+`Ctrl C`to stop.  
   
 __Change the owner of AdGuardHome.yaml__.  
 `chown adguard:adguard /opt/AdGuardHome/AdGuardHome.yaml`  
