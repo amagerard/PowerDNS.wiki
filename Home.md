@@ -6,5 +6,5 @@ Poweradmin is a friendly web-based DNS administration tool for PowerDNS server.
   
 
 ### RedHat/Powerdns.  
-|[RedHat 10](./101Network)|[RedHat 9](./01Network)  
- |:---|:---|  
+|[RedHat 10](./101Network)||  
+|:---|:---|  
