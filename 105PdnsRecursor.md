@@ -43,7 +43,8 @@ It is possible to convert an old recursor.conf (pdns-recursor 4.8.9) configurati
   
 Please be sure to follow the indentation carefully.  
 The indentation in recursor.conf  file is 3 spaces.  
-Be careful when copying and pasting, as it may result in extra or missing indentation.  
+Be careful when performing copy-paste operations, as this can lead to incorrect indentation (adding or removing spaces).  
+
 `vi /etc/pdns-recursor/recursor.conf`  
 ```  
  ######### SECTION incoming #########  
