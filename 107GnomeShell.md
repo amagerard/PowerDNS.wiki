@@ -1,3 +1,4 @@
+  
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
 |[1- Network](./101Network)|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|[5- PdnsRecursor](./105PdnsRecursor)|[6- Selinux](./106Selinux)|  
@@ -19,9 +20,9 @@ Instead of uninstalling Gnome Shell you can only stop the GUI from launching.
 Disable web console.  
 `systemctl stop cockpit`  
 `systemctl disable --now  cockpit.socket`  
-`dnf remove  cockpit  cockpit-system cockpit-ws cockpit-storaged cockpit-podman `   
-`reboot` 
-
+`dnf remove  cockpit  cockpit-system cockpit-ws cockpit-storaged cockpit-podman `  
+`reboot`  
+  
 If you want to remove Gnome Shell.  
  `dnf groupremove  'Server with GUI'`  
   
@@ -35,5 +36,5 @@ If the groups are not installed, you must reinstall them.
 Remove firewalld if you use ufw.  
 `dnf remove firewalld`  
   
-
+  
   
