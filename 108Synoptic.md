@@ -1,3 +1,5 @@
+
+  
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
 |[1- Network](./101Network)|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|[5- PdnsRecursor](./105PdnsRecursor)|[6- Selinux](./106Selinux)|  
@@ -28,7 +30,7 @@
                                                                                       Redirect to dw.learn.lan  port 53 to  Thot  
                                                                                       Redirect default port 53  to 1.1.1.1  
                              |----------------------------- Hypervisor Proxmox ---------------------------------------------------------|  
-Updated September 26, 2025.  
+Updated November 23, 2026.  
 ```  
   
   
