@@ -1,3 +1,4 @@
+  
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
 |[1- Network](./101Network)|2- Pdns|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|[5- PdnsRecursor](./105PdnsRecursor)|[6- Selinux](./106Selinux)|  
@@ -6,7 +7,7 @@
   
   
 # 2. Install pdns.  
-It is the version 4.9.8-1.  
+It is the version 5.0.7-1.  
 `dnf install pdns pdns-backend-mysql`  
   
 ## 2.1 Installation.  
