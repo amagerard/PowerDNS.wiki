@@ -14,7 +14,7 @@ This is PowerAdmin version 4.4.3.
 - You known your network.  
 - You know who your messaging server is for your domain.  
 ## 9.2 Example.  
-See the  [Synoptic](/PowerDNS/wiki/108Synoptic).  
+See the  [Synoptic](./PowerDNS/wiki/108Synoptic).  
 ## 9.3 Create a domain.  
 ### 9.3.1 Access to the DNS management URL.  
 `https://192.168.90.41/poweradmin`  
