@@ -1,3 +1,4 @@
+ 
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
   
@@ -9,32 +10,14 @@
 # 3. Installation MariaDB.  
 ## 3.1 Installation.  
   
+It is the version MariaDB 12.3.4  
+Preferably choose the LTS versions of MariaDB.  
 Mariadb update added to the repositories.  
-`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
   
-The mariadb-masxcale url is out of service.  
-On July 26, 2026, with RedHat version 10.2, it is no longer necessary to modify the repositories.     
-But if it happens again, do the following.  
-
-Put enabled = 0 .     
-`vi /etc/yum.repos.d/mariadb.repo`  
-```  
-[mariadb-maxscale]  
-# To use the latest stable release of MaxScale, use "latest" as the version  
-# To use the latest beta (or stable if no current beta) release of MaxScale, use "beta" as the version  
-name = MariaDB MaxScale  
-baseurl = https://dlm.mariadb.com/repo/maxscale/latest/yum/rhel/10/x86_64  
-gpgkey = file:///etc/pki/rpm-gpg/MariaDB-MaxScale-GPG-KEY  
-gpgcheck = 1  
-enabled = 0  
-```  
-`dnf update`  
+`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash -s  -- --mariadb-server-version=12.3.4`  
+ `dnf update`  
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
-  
-It is the version MariaDB 12.0.2.  
-The mysql command is replaced by mariadb.  
-If you want to use the MySQL command, you must install MariaDB-client-compat.  
   
 Secure MariaDB.  
 Example for root password: `XTG56AB50!`  
@@ -51,21 +34,21 @@ Remove test database and access to it? [Y/n] y
 Reload privilege tables now? [Y/n] y  
  ... Success!  
 ```  
-Root password required.    
-`mariadb -u root -p mysql`   
+Root password required.  
+`mariadb -u root -p mysql`  
 Enter.  
-`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'XTG56AB50!';`  
+`alter user 'root'@'localhost' identified by 'XTG56AB50!';`  
 `exit`  
   
-## 3.2 Create powerdns database.  Change password for
+## 3.2 Create powerdns database.  Change password for  
 Example: create the powerdns database and adminpdns@locahost password: 641fqAB4d  
-`mariadb -u root -p -e "create database powerdns;"`  
+`mariadb -u root -e "create database powerdns;"`  
   
-`mariadb -u root -p -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
+`mariadb -u root -p  -e "CREATE USER 'adminpdns'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
   
-`mariadb -u root -p -e "grant all privileges on *.* to adminpdns@localhost;"`  
+`mariadb -u root  -p -e "grant all privileges on *.* to adminpdns@localhost;"`  
   
-`mariadb -u root -p -e "flush privileges;"`  
+`mariadb -u root -p  -e "flush privileges;"`  
   
 ## 3.4 Populate the powerdns database.  
   
@@ -225,7 +208,7 @@ Restore the powerdns database.
 Restore only data.  
 `mariadb -u root -p powerdns < backup_powerdns_data.sql`  
   
-Change password.   
+Change password.  
 `mariadb -u root -p mysql`  
 `MariaDB [mysql]> select user,host,password from mysql.user;`  
 `alter user 'username'@'localhost' identified by 'NewPassword';`  
