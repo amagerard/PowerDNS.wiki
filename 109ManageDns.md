@@ -1,3 +1,4 @@
+  
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
 |[1- Network](./101Network)|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|[5- PdnsRecursor](./105PdnsRecursor)|[6- Selinux](./106Selinux)|  
@@ -7,9 +8,7 @@
 # 9 ManageDns.  
 ## 9.1 Prerequisites.  
 __Warning__:  
-This is PowerAdmin version 3.9.  
-The principle for PowerAdmin version 4.0.1 is the same.  
-But the menus are not in the same locations.  
+This is PowerAdmin version 4.4.3.  
   
 - You have a domain.  
 - You known your network.  
@@ -19,20 +18,31 @@ See the  [Synoptic](/PowerDNS/wiki/08Synoptic).
 ## 9.3 Create a domain.  
 ### 9.3.1 Access to the DNS management URL.  
 `https://192.168.90.41/poweradmin`  
+  
+First, specify a user who has administrator rights.  
+```  
+Username  
+Fullname  
+Email address  
+Password  
+Access template  
+Enabled  
+Click  on "Add User"  to validate.  
+```  
+Log in with your user account.  
+  
 ### 9.3.2 Add a master zone.  
 ```  
 Add master zone  
 Zone name : ol26modk.com  
-Owner     : <your username>  
 Type      : master  
-Template  : none  
   
 Click  on "Add zone"  to validate.  
 ```  
-List zones.  
+Forward Zones.  
 ```  
 Name           Type     Records    Owner              Full name  
-ol26modk.com   master    1         <your username>    <Your username>    [edit][delete]  
+ol26modk.com   master    1         <your username>    <Your username>  [PTR][edit][delete]  
 ```  
 ## 9.4 Add several reverse zones.  
 We have to create the reverse zones.  
@@ -55,17 +65,16 @@ Name    Subnet           Reverse zone
  USERS  192.168.80.0/24   80.168.192.in-addr.arpa  
  DNS    192.168.90.O/24   90.168.192.in-addr.arpa  
  ```  
- Add a master zone.  
+Click on Reverse Zones.  
+Add a master zone.  
  ```  
 Add master zone  
 Zone name : 40.168.192.in-addr.arpa  
-Owner     : <your username>  
 Type      : master  
-Template  : none  
   
 Click  on "Add zone"  to validate.  
 ```  
-List zones.  
+Click on  Reverse Zones.  
 ```  
 Name                     Type     Records    Owner              Full name  
 40.168.192.in-addr.arpa  master    1         <your username>    <your username>    [edit][delete]  
@@ -96,21 +105,22 @@ DNS          Dns1         192.168.90.41/24       dns1.ol26modk.com
 ### 9.5.1 Example type A.  
 Add daloradius server 192.168.70.41 `daloradius.ol26modk.com`.  
   
-Go to "Home", then "List zones" edit `ol26modk.com`.  
+Go to "Home", then "Forward Zones" edit `ol26modk.com`.  
 ```  
 Home / Zones  
-List Zones  
+Forward Zones  
   
 Name                     Type     Records    Owner              Full name  
 ol26modk.com             master    1         <your username>    <your username>    [edit][delete]  
 ```  
+Edit.  
+Add record.  
 Enter daloradius Type A  with his IP.  
-Don't forget to coche "add also reverse record".  
 ```  
-Name                 Type            Content               Priority               TTL  
+Name                 Type            Content               Priority             TTL  
 daloradius  IN       A             192.168.70.41                                86400  
-.ol26modk.com  
-Add Record     X Add also reverse record  
+Check Add PTR.  
+Add Record   or  Add another record.  
 ```  
 ### 9.5.2 Example type CNAME.  
 Add hermes server 192.168.60.41  `hermes.ol26modk.com`.  
@@ -119,26 +129,29 @@ Add CNAME `smtp.ol26modk.com`  hermes server 192.168.60.41.
   
 Go to "Home", then "List zones" edit `ol26modk.com`.  
 ```  
-Home / Zones  
-List Zones  
+Home / Forward Zones  
+Forward Zone  
   
 Name                     Type     Records    Owner              Full name  
 ol26modk.com             master    1         <your username>    <your username>    [edit][delete]  
 ```  
+Edit.  
+Add record.  
 Enter hermes Type A  with his IP.  
-Don't forget to coche "add also reverse record".  
+The registration for Hermes may have already been completed.  
 ```  
 Name                 Type            Content               Priority               TTL  
 hermes        IN       A             192.168.60.41                                86400  
 .ol26modk.com  
-Add Record     X Add also reverse record  
+Check Add PTR.  
+Add Record or Add another record.  
 ```  
 Enter `mail.ol26modk.com`  Type CNAME  with his hermes dns name.  
 ```  
 Name           Type            Content               Priority               TTL  
 mail          CNAME          hermes.ol26modk.com                            86400  
 .ol26modk.com  
-Add Record     Add also reverse record  
+Add records    or add another record.  
 ```  
 Enter `smtp.ol26modk.com`  Type CNAME  with his  hermes dns name.  
 ```  
@@ -149,38 +162,42 @@ Add Record     Add also reverse record
 ```  
 ### 9.5.3 Example type MX.  
 Who is the messaging server for the domain `ol26modk.com`.  
-Go to "Home", then "List zones" edit `ol26modk.com`.  
+Go to "Home", then "Forward Zones" edit `ol26modk.com`.  
 ```  
-Home / Zones  
-List Zones  
+Home  
+Forward Zones.  
   
 Name                     Type     Records    Owner              Full name  
 ol26modk.com             master    1         <your username>    <your username>    [edit][delete]  
 ```  
+Edit  
+Add record.  
+  
 Enter server MX for the domain `ol26modk.com`.  
 ```  
 Name                  Type            Content               Priority               TTL  
 ol26modk.com           MX           hermes.ol26modk.com                            86400  
 .ol26modk.com  
-Add Record     Add also reverse record  
+Add records  
 ```  
-  
 ### 9.5.4 Example type NS.  
 Who is the dns server for the domain `ol26modk.com`.  
-Go to "Home", then "List zones" edit `ol26modk.com`.  
+Go to "Home", then "Foward Zones" edit `ol26modk.com`.  
 ```  
-Home / Zones  
-List Zones  
+Home / Forward Zones  
+Forward Zones  
   
 Name                     Type     Records    Owner              Full name  
 ol26modk.com             master    1         <your username>    <your username>    [edit][delete]  
 ```  
+Edit.  
+Add Record.  
 Enter Server NS for the domain `ol26modk.com`.  
 ```  
 Name                  Type            Content                Priority               TTL  
- <nothing>             NS            dns1.ol26modk.com                             86400  
-.ol26modk.com  
-Add Record     Add also reverse record  
+<nothing>             NS            dns1.ol26modk.com                             86400  
+  
+Add Records  
 ```  
 ## 9.6 Pdnsutil.  
 View the errors.  
@@ -191,50 +208,38 @@ View zone records.
 ## 9.7 Check the dns name.  
 Open a terminal console.  
 ```  
-nslookup  
-> server 192.168.90.41  
-Default server: 192.168.90.41  
-Address: 192.168.90.41#53  
-> daloradius.ol26modk.com  
-Server:         192.168.90.41  
-Address:        192.168.90.41#53  
+dig  daloradius.ol26modk.com  A  
+;; ANSWER SECTION:  
+daloradius.ol26modk.com. 86400  IN      A       192.168.70.41  
+;; SERVER: 192.168.90.41#53(192.168.90.41) (UDP)  
   
-Non-authoritative answer:  
-Name:   daloradius.ol26modk.com  
-Address: 192.168.70.41  
->  
-> 192.168.70.41  
-41.70.168.192.in-addr.arpa      name = daloradius.ol26modk.com.  
->  
-> mail.ol26modk.com  
-Server:         192.168.90.41  
-Address:        192.168.90.41#53  
+dig mail.ol26modk.com  A  
+;; ANSWER SECTION:  
+mail.ol26modk.com.      86400   IN      CNAME   hermes.ol26modk.com.  
+hermes.ol26modk.com.    86400   IN      A       192.168.60.41  
+;; SERVER: 192.168.90.41#53(192.168.90.41) (UDP)  
   
-Non-authoritative answer:  
-mail.ol26modk.com       canonical name = hermes.ol26modk.com.  
-Name:   hermes.ol26modk.com  
-Address: 192.168.60.41  
->  
-> smtp.ol26modk.com  
-Server:         192.168.90.41  
-Address:        192.168.90.41#53  
+dig smtp.ol26modk.com  A  
+;; ANSWER SECTION:  
+smtp.ol26modk.com.      86400   IN      CNAME   hermes.ol26modk.com.  
+hermes.ol26modk.com.    86400   IN      A       192.168.60.41  
+;; SERVER: 192.168.90.41#53(192.168.90.41) (UDP)  
   
-Non-authoritative answer:  
-smtp.ol26modk.com       canonical name = hermes.ol26modk.com.  
-Name:   hermes.ol26modk.com  
-Address: 192.168.60.41  
->  
-> set type=mx  
-> ol26modk.com  
-Server:         192.168.90.41  
-Address:        192.168.90.41#53  
+dig ol26mmodk.com MX  
+;; QUESTION SECTION:  
+;ol26modk.com.                  IN      MX  
   
-Non-authoritative answer:  
-ol26modk.com    mail exchanger = 0 hermes.ol26modk.com.  
->  
-> exit  
-```  
+;; ANSWER SECTION:  
+ol26modk.com.           86400   IN      MX      0 hermes.ol26modk.com.  
+;; ADDITIONAL SECTION:  
+hermes.ol26modk.com.    86400   IN      A       192.168.60.41  
+dig ol26modk.com  
+;; AUTHORITY SECTION:  
+ol26modk.com.           86400   IN      SOA     dns1.ol26modk.com. hostmaster.ol26modk.com.  
   
+ Reverse DNS lookup using an IP address.  
+ dig -x 192.168.60.50 or dig -x 192.168.60.50 +short  
+ wikijs.ol26modk.com  
   
   
   
