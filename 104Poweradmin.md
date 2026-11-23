@@ -1,3 +1,5 @@
+
+  
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
 |[1- Network](./101Network)|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|4- PowerAdmin|[5- PdnsRecursor](./105PdnsRecursor)|[6- Selinux](./106Selinux)|  
@@ -9,39 +11,123 @@
 ## 4.1 Php.  
 PHP installation from the remi repository.  
 `dnf install https://rpms.remirepo.net/enterprise/remi-release-10.rpm`  
-Choose php version 8.4  
+  
+`dnf update`  
+  
+Choose php version 8.6  
+  
 PHP module flow reset.  
 `dnf module reset php`  
-Enable PHP module stream: REMI-8.4.  
-`dnf module enable php:remi-8.4`  
+Enable PHP module stream: REMI-8.6.  
+`dnf module enable php:remi-8.6`  
 Install php packages.  
 `dnf install php-common php-pdo php-cli php-fpm php-mbstring php-opcache php-xml php  php-mysqlnd php-gd php-intl`  
+  
 Start the php-fpm service.  
 `systemctl enable --now   php-fpm`  
 `systemctl status  php-fpm`  
   
 ## 4.2 Nginx.  
 `dnf install nginx`  
+  
+Nginx custom reconfiguration.  
+  - Site configuration folder.  
+`mkdir /etc/nginx/sites-available`  
+- Folder of sites taken into account by nginx.  
+`mkdir /etc/nginx/sites-enabled`  
+  
+- Configure nginx.conf.  
+  
+The documentation can be found.  
+`https://github.com/poweradmin/poweradmin/blob/master/nginx.conf.example`  
+  
 The default folder for nginx is `/usr/share/nginx/html`.  
+  
 I prefer change to `/var/www/html`  
-   
-Delete IPv6  et change root.  
+  
+Edit nginx.conf  
+Before making a backup of your nginx.conf.  
+` cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_backup`  
+Erase nginx.conf.  
+` > /etc/nginx/nginx.conf`  
+Edit nginx.conf.  
 `vi /etc/nginx/nginx.conf`  
 ```  
-    listen 80;  
-  # listen       [::]:80;  
-  # root         /usr/share/nginx/html;  
-    root         /var/www/html;  
+# For more information on configuration, see:  
+#   * Official English Documentation: http://nginx.org/en/docs/  
+#   * Official Russian Documentation: http://nginx.org/ru/docs/  
+  
+user nginx;  
+worker_processes auto;  
+error_log /var/log/nginx/error.log notice;  
+pid /run/nginx.pid;  
+  
+# Load dynamic modules. See /usr/share/doc/nginx/README.dynamic.  
+include /usr/share/nginx/modules/*.conf;  
+  
+events {  
+    worker_connections 1024;  
+}  
+  
+http {  
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '  
+                      '$status $body_bytes_sent "$http_referer" '  
+                      '"$http_user_agent" "$http_x_forwarded_for"';  
+  
+    access_log  /var/log/nginx/access.log  main;  
+  
+    sendfile            on;  
+    tcp_nopush          on;  
+    keepalive_timeout   65;  
+    types_hash_max_size 4096;  
+  
+    include             /etc/nginx/mime.types;  
+    default_type        application/octet-stream;  
+  
+    # Load modular configuration files from the /etc/nginx/conf.d directory.  
+    # See http://nginx.org/en/docs/ngx_core_module.html#include  
+    # for more information.  
+    include /etc/nginx/conf.d/*.conf;  
+    include /etc/nginx/sites-enabled/*;  
+}  
 ```  
-`systemctl enable --now   nginx`  
-`systemctl status nginx`  
+Edit poweradmin.conf.  
+` vi /etc/nginx/sites-available/poweradmin.conf`  
+ ```  
+ server {  
+       listen 80;  
+       server_name dns1.ol26modk.com;  
+       root /var/www/html;  
+       index index.php index.html;  
+  
+  ## Poweradmin subfolder location  
+    location / {  
+        try_files $uri $uri/ /poweradmin/index.php?$args;  
+        }  
+  
+     location ~ \.php$ {  
+        try_files $uri =404;  
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;  
+        fastcgi_pass unix:/var/run/php-fpm/www.sock;  
+        fastcgi_index index.php;  
+        include fastcgi_params;  
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;  
+        fastcgi_param PATH_INFO $fastcgi_path_info;  
+  
+        # Ensure HTTP Authorization header is forwarded for API authentication  
+        fastcgi_param HTTP_AUTHORIZATION $http_authorization;  
+        }  
+  
+       }  
+```  
+Create the link of the poweradmin.conf in the sites-enabled folder.  
+`ln -s /etc/nginx/sites-available/poweradmin.conf /etc/nginx/sites-enabled/poweradmin.conf`  
   
 Change apache group by nginx.  
 `cd /var/lib/php`  
 `chgrp -R nginx opcache`  
 `chgrp -R nginx  session`  
 `chgrp -R nginx wsdlcache`  
-  
   
 Change user and group by nginx.  
 `vi /etc/php-fpm.d/www.conf`  
@@ -51,42 +137,53 @@ group : nginx
 ```  
 Restart php-fpm and nginx services.  
 `systemctl restart php-fpm`  
-`systemctl restart nginx`  
+`systemctl enable --now  nginx`  
   
 ## 4.3 Poweradmin.  
 ### 4.3.1 Installation.  
 Download the latest version of poweradmin from the site.  
-`https://www.poweradmin.org/`  
-The version I use is V4-0-1 (Aug 5, 2025).  
+`https://github.com/poweradmin/poweradmin`  
+The version I use is V4-4-3 (Nov 18, 2026).  
 `cd /opt`  
-`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v4.0.1.tar.gz`  
-`tar xvzf v4.0.1.tar.gz`  
-`cp -R /opt/poweradmin-4.0.1 /var/www/html/`  
-`mv /var/www/html/poweradmin-4.0.1 /var/www/html/poweradmin`  
+`wget https://github.com/poweradmin/poweradmin/archive/refs/tags/v4.4.3.tar.gz`  
+`tar xvzf v4.4.3.tar.gz`  
+`cp -R /opt/poweradmin-4.4.3 /var/www/html/`  
+`mv /var/www/html/poweradmin-4.4.3 /var/www/html/poweradmin`  
 `chown -R nginx:nginx /var/www/html/poweradmin`  
 ### 4.3.2 Configuration.  
 Browser: firefox or chromium.  
 `http://localhost/poweradmin/install/`  
 or `http://<IP>/poweradmin/install/`  
 Step1:  
-"I prefer to proceed in English."  
+"Choose a language for installation to  English".  
+`Begin Installation`  
   
 Step2:  
-"blah blah"  
+"System Requirements Check".  
+"All required components are available".  
+`Continue to step 3`  
   
-Step3: Continue to step 4  
+ Step3:  
+"Getting Ready".  
+"It's all OK".  
+`Continue to step 4`  
   
 Step4:  
+" Configuring Database Connection".  
 ```  
+       Database type: MySQL  
        Username : adminpdns  
        Password : 641fqAB4d  
-       Database type: MySQL  
        Hostname: localhost  
        DB port : 3306  
        database : powerdns  
        poweradmin administrator password: D51mAB49!  
 ```  
+`Continue to step 5`  
+  
 Step5:  
+" Setup account and name servers".  
+  
 ```  
        Username: teacher  
        Password: 0YhklGDvF  
@@ -94,7 +191,11 @@ Step5:
        Primary server: dns1.ol26modk.com  
        Secondary server: dns2.ol26modk.com  
  ```  
+`Continue to step 6`  
+  
  Step6:  
+ "Create limited-rights user".  
+ "Choose Database Commands - Specific Host (localhost)".  
   
 You have to open MariaDB on line in command.  
 ```  
@@ -104,15 +205,17 @@ use powerdns ;
        GRANT SELECT, INSERT, UPDATE, DELETE  ON powerdns.*  TO 'teacher'@'localhost';  
        flush privileges;  
   ```  
+ `Continue to step 7`  
   
  Step7:  
-```  
+ "Create configuration file".  
+ ```  
 <?php  
   
 /**  
  * Poweradmin Settings Configuration File  
  *  
- * Generated by the installer on 2025-09-23 18:11:53  
+ * Generated by the installer on 2026-11-22 12:32:54  
  */  
   
 return [  
@@ -150,7 +253,7 @@ return [
         'ns2' => 'dns2.ol26modk.com',  
     ]  
 ```  
-Be careful: change `$dns_ns2 = ' '`  
+Be careful: change `dns_ns2 = ''`  
   
 You must copy the contents of what is displayed in step 7 and paste it in settings.php.  
 What is above is an example.  
@@ -182,7 +285,10 @@ return [
     'security' => [  
         'session_key' => 'UY)m2X!2qwGXw@L8J_r5ZV38dh-sQ%zmL0xy7OuJ0xItva',  
     ],  
+  - Configuring nginx.conf.  
+` mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf_http`  
   
+`vi /etc/nginx/nginx.conf`  
     /**  
      * Interface Settings  
      */  
@@ -196,14 +302,17 @@ return [
     'dns' => [  
         'hostmaster' => 'hostmaster.ol26modk.com',  
         'ns1' => 'dns1.ol26modk.com',  
-        'ns2' => ' ',  
+        'ns2' => '',  
     ]  
 ];  
 ```  
   
 `chown nginx:nginx /var/www/html/poweradmin/config/settings.php`  
   
+`Continue to step 8`  
+  
 Step 8:  
+"Installation complete".  
 You should (must!) remove the directory "install/".  
 `mv /var/www/html/poweradmin/install /var/www/html/poweradmin/backup`  
   
@@ -215,30 +324,37 @@ or `http://<IP>/poweradmin/`
          Nom d'utilisateur : admin  
          Mot de passe      : D51mAB49!  
 ```  
-Go to [ManageDns](./09ManageDns) if you want to add a record.  
-This is an old poweradmin 3 version.  
+Go to [ManageDns](./109ManageDns) if you want to add a record.  
   
 ## 4.3.5  Nginx ssl.  
 ### 4.3.5.1 Create certificates.  
 I need:  
-/etc/ssl/certs/dns1-ecc.crt (to be created).  
-/etc/ssl/certs/CA-ecc.crt  (already exists).  
-/etc/ssl/private/dns-ecc.key (to be created).  
-Repeat the [TemplateVM/certificate chapter 6.3.2](../../TemplateVM/wiki/106Certificates) procedure to create dns1.key and dns1-mldsa.crt.  
+/etc/ssl/certs/dns1-mldsa.crt (to be created).  
+/etc/ssl/certs/CA-mldsa.crt  (already exists).  
+/etc/ssl/private/dns-mldsa.key (to be created).  
+Repeat the [TemplateVM/certificate chapter 6.3.2](../../TemplateVM/wiki/106Certificates) procedure to create dns1-mldsa.key and dns1-mldsa.crt.  
+`cp /etc/pki/tls/openssl.cnf_mldsa /etc/pki/tls/openssl.cnf`  
+`openssl genpkey -algorithm mldsa65 -out /etc/ssl/private/dns1-mldsa.key`  
+`openssl req -new -days 365 -key /etc/ssl/private/dns1-mldsa.key -out /etc/ssl/certs/dns1-mldsa.csr`  
 ```  
-cp /etc/pki/tls/openssl.cnf_ecc /etc/pki/tls/openssl.cnf  
-  
-openssl ecparam -genkey -name prime256v1 -out /etc/ssl/private/dns1-ecc.key  
-openssl req -new  -days 365 -key /etc/ssl/private/dns1-ecc.key -out /etc/ssl/certs/dns1-ecc.csr   
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/dns1-ecc.crt  -in /etc/ssl/certs/dns1-ecc.csr  
-chmod 400 /etc/ssl/private/dns1-ecc.key  
-chmod 400 /etc/ssl/certs/dns1-ecc.crt  
-  
+Country Name (2 letter code) [XX]:FR  
+State or Province Name (full name) []:France  
+Locality Name (eg, city) [Default City]:Versailles  
+Organization Name (eg, company) [Default Company Ltd]:ol26modk  
+Organizational Unit Name (eg, section) []:office  
+Common Name (eg, your name or your server's hostname) []:dns1.ol26modk.com  
+Email Address []:support@ol26modk.com  
 ```  
+`openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/dns1-mldsa.crt -in /etc/ssl/certs/dns1-mldsa.csr`  
+`chmod 400 /etc/ssl/private/dns1-mldsa.key`  
+`chmod 400 /etc/ssl/certs/dns1-mldsa.crt`  
+  
 ### 4.3.5.2 htaccess  module for nginx.  
 You will be prompted for authentication to access the web page.  
   
 `dnf install httpd-tools`  
+May already be installed.  
+  
 Create login  and password for .htpasswd.  
 `mkdir /etc/nginx/htaccess`  
 Example :  
@@ -249,8 +365,11 @@ password : 6412AB6F
 nginx custom reconfiguration.  
   
 - Configuring nginx.conf.  
-` mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf_ori`  
-  
+Before making a backup of your nginx.conf.  
+`cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_http`  
+Erase nginx.conf.  
+` > /etc/nginx/nginx.conf`  
+Edit nginx.conf.  
 `vi /etc/nginx/nginx.conf`  
 ```  
  # For more information on configuration, see:  
@@ -279,7 +398,7 @@ http {
     # -- nginx paranoia--  
   
     client_body_buffer_size 1k;  
-    client_max_body_size    1k;  
+    client_max_body_size    1m;  
     large_client_header_buffers 2 1k;  
   
   
@@ -317,8 +436,20 @@ http {
     # See http://nginx.org/en/docs/ngx_core_module.html#include  
     # for more information.  
     include /etc/nginx/conf.d/*.conf;  
+    include /etc/nginx/sites-enabled/*;  
+    ;  
+```  
+- Configuring poweradmin.conf.  
+Before making a backup of your poweradmin.conf.  
+` cp /etc/nginx/sites-available/poweradmin.conf /etc/nginx/sites-available/poweradmin_http.conf`  
+Erase poweradmin.conf.  
+`> /etc/nginx/sites-available/poweradmin.conf`  
   
-    server {  
+Be careful,only the subnets `127.0.0.1  , 192.168.90.41/32 and 192.168.80.0/24` are allowed.  
+Edit poweradmin.conf.  
+`vi /etc/nginx/sites-available/poweradmin.conf`  
+ ```  
+     server {  
       #Listen 80: This instructs the system to catch all HTTP traffic on Port 80  
       listen       80 default_server;  
   
@@ -341,24 +472,30 @@ http {
     server_name  dns1.ol26modk.com;  
     root         /var/www/html;  
 #  
-         ssl_certificate "/etc/ssl/certs/dns1-ecc.crt";  
-         ssl_certificate_key "/etc/ssl/private/dns1-ecc.key";  
-         ssl_protocols    TLSv1.2 TLSv1.3;  
+         ssl_certificate "/etc/ssl/certs/dns1-mldsa.crt";  
+         ssl_certificate_key "/etc/ssl/private/dns1-mldsa.key";  
+         ssl_protocols     TLSv1.3;  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
-         ssl_ciphers HIGH:!aNULL:!MD5;  
-         ssl_prefer_server_ciphers on;  
-#  
-        # Load configuration files for the default server block.  
+         ssl_prefer_server_ciphers off;  
+  
+         # OPENSSL PQC ALGORITHM DIRECTIVES  
+         ssl_conf_command  Groups X25519MLKEM768;  
+  
+         # Force ML-DSA as the signature algorithm for certificates  
+         ssl_conf_command SignatureAlgorithms ML-DSA-65;  
+  
+          # Load configuration files for the default server block.  
         include /etc/nginx/default.d/*.conf;  
   
         # IP access restriction  
         location /  {  
-        try_files $uri $uri/ =404;  
+        try_files $uri $uri/ /poweradmin/index.php?$args;  
         auth_basic "Go out";  
         auth_basic_user_file /etc/nginx/htaccess/.htpasswd;  
         index index.html index htm index.php;  
         autoindex off;  
+  
         ### Connecting NGINX to PHP FPM  
         location ~ \.php$ {  
         try_files $uri = 404;  
@@ -388,9 +525,19 @@ http {
         }  
     }  
   
-}  
-  
 ```  
 `systemctl restart  nginx`  
 `systemctl status   nginx`  
+  
+Temporarily add the following to the client machine's hosts file:  
+`192.168.90.41  dns1.ol26modk.com`  
+  
+Start a session using a browser with the Blink rendering engine and V8 JavaScript engine.  
+Example : Chromium , Brave ....  
+  
+  
+  
+  
+  
+  
   
