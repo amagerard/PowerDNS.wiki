@@ -1,3 +1,4 @@
+  
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
 |[1- Network](./101Network)|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|[5- PdnsRecursor](./105PdnsRecursor)|6- Selinux|  
@@ -28,24 +29,23 @@ Stop services.
 `systemctl stop pdns`  
 `systemctl stop pdns-recursor`  
   
-Clean journalctl.  
+Clean journal.  
 `journalctl --user --flush --rotate --vacuum-time=1s`  
 `journalctl --flush --rotate --vacuum-time=1s`  
   
-## 6.2 Manage Selinux.  
-You need 2 consoles as root.
+ ## 6.2 Troubleshooting alerts.  
   
-Open the first console as root.  
+Open a console as root.  
 `journalctl -f`  
 or  
 `journalctl -t setroubleshoot`  
 or  
 `journalctl | grep ausearch`  
   
-Open the second console as root.  
-You launch the selinux commands.  
   
-## 6.3 Troubleshooting alerts.  
+Open another console as root.  
+  
+## 6.3 Troubleshooting alerts (2).  
 The log shows selinux errors and offers solution(s).  
 `systemctl start  <service>`  
 `systemctl status <service>`  
@@ -103,7 +103,7 @@ You must redo exactly all operations on the web interface and check for selinux 
   
 ## 6.4  Selinux enforcing.  
 If you managed to delete all the selinux messages, I say congratulations.  
- 
+Since I switched to Redhat, selinux has been behaving strangely.  
   
   
 Switching to selinux "enforcing".  
@@ -116,18 +116,8 @@ restart your server.
 `reboot` ou `init 6`  
   
 ## 6.5 Selinux garbage files.  
-It's a good idea to create a folder in your user home and locate to it.  
-The ausearch commands generate my-xxx.pp or my-xxx.te files, or some other extensions.    
-This will make it easier to delete them.   
-
-Otherwise to find these files.  
-
+Selinux creates files that start with `my-<..> .pp`.  
+I didn't find the reason why and whose fault it is.  
+I delete all these files.  
 `cd /`  
-
-`find . -name my-"*"`  
-
-Only delete files ending with pp or te.  
-It is possible that there are other extensions with 2 letters.  
-
 `find . -name my-"*".pp -exec rm {} \;`  
-  
