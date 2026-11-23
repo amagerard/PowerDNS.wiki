@@ -1,3 +1,4 @@
+  
 [Home](../../TemplateVM/wiki/home)  
 ### RedHat10/Powerdns  
   |[1- Network](./101Network)|[2- Pdns](./102Pdns)|[3- Mariadb](./103Mariadb)|[4- PowerAdmin](./104Poweradmin)|5- PdnsRecursor|[6- Selinux](./106Selinux)|  
@@ -6,9 +7,9 @@
   
   
 ## 5. Pdns-recursor.  
-
+  
 Pdns-recursor is found in epel-release.  
-
+  
   
 ### 5.1  Principle.  
 Pdns does not allow redirection for other domains.  
@@ -18,7 +19,7 @@ Pdns-recursor responds to all dns requests on port 53.
 If these requests concern the `ol26modk.com` domain , pdns-recursor redirects these requests on port 8669 to pdns.  
 For other domains pdns-recursor redirects these requests to another dns server.  
 ### 5.2 Installation.  
-`dnf install epel-release`  
+`dnf install epel-release`  . It is already installed.  
 `dnf install pdns-recursor`  
 ### 5.3 Pdns.  
 Pdns configuration to listen on port 8669.  
@@ -38,73 +39,75 @@ The configuration file has changed.
 It is in the form of yaml.  
 It is possible to convert an old recursor.conf (pdns-recursor 4.8.9) configuration file with the command "rec_control show-yaml recursor.conf".  
   
-`mv /etc/pdns-recursor/recursor.conf  /etc/pdns-recursor/recursor.conf_ori`  
+`cp /etc/pdns-recursor/recursor.conf  /etc/pdns-recursor/recursor.conf_ori`  
+  
+Please be sure to follow the indentation carefully.  
+The indentation in recursor.conf  file is 3 spaces.  
+Be careful when copying and pasting, as it may result in extra or missing indentation.  
 `vi /etc/pdns-recursor/recursor.conf`  
 ```  
+ ######### SECTION incoming #########  
 incoming:  
 # local-address IP addresses to listen on  
-  listen:  
-  - 192.168.90.41  
+   listen:  
+   - 192.168.90.41  
 # local-port   port to listen on  
-  port: 53  
+   port: 53  
+######### SECTION recursor #########  
 recursor:  
+#   forward_zones: []  
 # forward-zones for ol26modk.com.  
 # pdns listen to 8669  
-  forward_zones:  
-  - zone: ol26modk.com  
-    recurse: false  
-    forwarders:  
-    - 127.0.0.1:8669  
+   forward_zones:  
+   - zone: ol26modk.com  
+     recurse: false  
+     forwarders:  
+     - 127.0.0.1:8669  
 # Forward-zones for reverse-zones  
 # pdns listen to 8669  
-  - zone: 40.168.192.in-addr.arpa  
-    recurse: false  
-    forwarders:  
-    - 127.0.0.1:8669  
-  - zone: 50.168.192.in-addr.arpa  
-    recurse: false  
-    forwarders:  
-    - 127.0.0.1:8669  
-  - zone: 60.168.192.in-addr.arpa  
-    recurse: false  
-    forwarders:  
-    - 127.0.0.1:8669  
-  - zone: 70.168.192.in-addr.arpa  
-    recurse: false  
-    forwarders:  
-    - 127.0.0.1:8669  
-  - zone: 80.168.192.in-addr.arpa  
-    recurse: false  
-    forwarders:  
-    - 127.0.0.1:8669  
-  - zone: 90.168.192.in-addr.arpa  
-    recurse: false  
-    forwarders:  
-    - 127.0.0.1:8669  
+   - zone: 40.168.192.in-addr.arpa  
+     recurse: false  
+     forwarders:  
+     - 127.0.0.1:8669  
+   - zone: 50.168.192.in-addr.arpa  
+     recurse: false  
+     forwarders:  
+     - 127.0.0.1:8669  
+   - zone: 60.168.192.in-addr.arpa  
+     recurse: false  
+     forwarders:  
+     - 127.0.0.1:8669  
+   - zone: 70.168.192.in-addr.arpa  
+     recurse: false  
+     forwarders:  
+     - 127.0.0.1:8669  
+   - zone: 80.168.192.in-addr.arpa  
+     recurse: false  
+     forwarders:  
+     - 127.0.0.1:8669  
+   - zone: 90.168.192.in-addr.arpa  
+     recurse: false  
+     forwarders:  
+     - 127.0.0.1:8669  
 # If you have AD domain server.  
 # Ip ad server is 192.168.40.47:53  
-  - zone: dw.learn.lan  
-    recurse: false  
-    forwarders:  
-    - 192.168.40.47:53  
-# forward-zones-recurse Zones .   
+   - zone: dw.learn.lan  
+     recurse: false  
+     forwarders:  
+     - 192.168.40.47:53  
+#   forward_zones_recurse: []  
 # By default, anything not listed above is returned as another DNS server.  
-  forward_zones_recurse:  
-  - zone: .  
-    recurse: true  
-    forwarders:  
-    - 1.1.1.1  
-# This is the default on older versions of pdns-recursor.  
-  security_poll_suffix: ''  
-  setgid: pdns-recursor  
-  setuid: pdns-recursor  
-# Validation result: OK  
-# End of converted recursor.conf  
-# This configuration was converted from the recursor.conf file in pdns-recursor 4.8.9.  
-# The script is :  
-#  rec_control show-yaml recursor.conf  
-  
+   forward_zones_recurse:  
+    - zone: .  
+      recurse: true  
+      forwarders:  
+      - 1.1.1.1  
+##### If set, change group id to this gid for more security  
+   setgid: 'pdns-recursor'  
+##### If set, change user id to this uid for more security  
+   setuid: 'pdns-recursor'  
 ```  
+  
 `systemctl restart pdns-recursor`  
   
 ### 5.5 Network.  
