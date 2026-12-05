@@ -448,30 +448,31 @@ Erase poweradmin.conf.
 Be careful,only the subnets `127.0.0.1  , 192.168.90.41/32 and 192.168.80.0/24` are allowed.  
 Edit poweradmin.conf.  
 `vi /etc/nginx/sites-available/poweradmin.conf`  
- ```  
-     server {  
-      #Listen 80: This instructs the system to catch all HTTP traffic on Port 80  
-      listen       80 default_server;  
+```  
+ server {  
+#Listen 80  
+         listen       80;  
   
-       # delete Ipv6  
-       # listen       [::]:80;  
+         server_name  dns1.ol26modk.com;  
   
-       # Server_name _;: This will match any hostname  
-       #server_name  _;  
-       server_name  dns1.ol26modk.com;  
-  
-       # redirect to https  
-       return 301 https://$host$request_uri;  
-    }  
+# redirect to https  
+         return 301 https://$host$request_uri;  
+        }  
 # Settings for a TLS enabled server.  
 #  
-    server {  
-    listen       443 ssl;  
-#   listen       [::]:443 ssl http2;  
-#   server_name  _;  
-    server_name  dns1.ol26modk.com;  
-    root         /var/www/html;  
-#  
+server {  
+         listen       443 ssl;  
+         http2 on;  
+  
+         server_name  dns1.ol26modk.com;  
+         root        /var/www/html;  
+  
+  
+         access_log /var/log/nginx/poweradmin/access.log;  
+         error_log  /var/log/nginx/poweradmin/error.log;  
+  
+         index  index.php index.html;  
+  
          ssl_certificate "/etc/ssl/certs/dns1-mldsa.crt";  
          ssl_certificate_key "/etc/ssl/private/dns1-mldsa.key";  
          ssl_protocols     TLSv1.3;  
@@ -479,53 +480,67 @@ Edit poweradmin.conf.
          ssl_session_timeout  10m;  
          ssl_prefer_server_ciphers off;  
   
-         # OPENSSL PQC ALGORITHM DIRECTIVES  
+# OPENSSL PQC ALGORITHM DIRECTIVES  
          ssl_conf_command  Groups X25519MLKEM768;  
   
-         # Force ML-DSA as the signature algorithm for certificates  
+# Force ML-DSA as the signature algorithm for certificates  
          ssl_conf_command SignatureAlgorithms ML-DSA-65;  
   
-          # Load configuration files for the default server block.  
-        include /etc/nginx/default.d/*.conf;  
+# Load configuration files for the default server block.  
+         include /etc/nginx/default.d/*.conf;  
   
-        # IP access restriction  
-        location /  {  
-        try_files $uri $uri/ /poweradmin/index.php?$args;  
-        auth_basic "Go out";  
-        auth_basic_user_file /etc/nginx/htaccess/.htpasswd;  
-        index index.html index htm index.php;  
-        autoindex off;  
   
-        ### Connecting NGINX to PHP FPM  
-        location ~ \.php$ {  
-        try_files $uri = 404;  
-        fastcgi_pass unix:/var/run/php-fpm/www.sock;  
-        fastcgi_index index.php;  
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;  
-        include fastcgi_params;  
-        }  
-        allow 127.0.0.1;  
-        allow 192.168.90.41/32;  
-        allow 192.168.80.0/24;  
-        deny all;  
-        }  
+# Be careful,only the subnets below are allowed.  
+# restrictions access  powereadmin  
   
-       # Block wget user agent  
-       if ($http_user_agent ~* (wget|curl) ) {  
-          return 403;  
-        }  
+         location /  {  
+         try_files $uri $uri/ /poweradmin/index.php?$args;  
+         auth_basic "Go out";  
+         auth_basic_user_file /etc/nginx/htaccess/.htpasswd;  
+         index index.html index htm index.php;  
+         autoindex off;  
   
+  
+#  Connecting NGINX to PHP FPM  
+         location ~ \.php$ {  
+         try_files $uri = 404;  
+         fastcgi_pass unix:/var/run/php-fpm/www.sock;  
+         fastcgi_index index.php;  
+         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;  
+         include /etc/nginx/fastcgi_params;  
+         }  
+         allow 127.0.0.1;  
+         allow 192.168.90.41/32;  
+         allow 192.168.80.0/24;  
+         deny all;  
+         }  
+  
+# Block wget user agent  
+         if ($http_user_agent ~* (wget|curl) ) {  
+         return 403;  
+         }  
+  
+# # block access to files starting with.  
+  
+         if ($request_uri ~* "\.\.") {  
+         return 403;  
+         }  
+  
+         location ~ /\. {  
+         deny all; access_log off;  
+         log_not_found off;  
+         }  
+  
+         error_page 404 /404.html;  
+         location = /40x.html {  
+         }  
 #  
-        error_page 404 /404.html;  
-        location = /40x.html {  
-        }  
-#  
-        error_page 500 502 503 504 /50x.html;  
-        location = /50x.html {  
-        }  
-    }  
-  
+         error_page 500 502 503 504 /50x.html;  
+         location = /50x.html {  
+         }  
+   }  
 ```  
+
 `systemctl restart  nginx`  
 `systemctl status   nginx`  
   
