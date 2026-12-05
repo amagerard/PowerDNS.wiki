@@ -35,6 +35,8 @@ Nginx custom reconfiguration.
 `mkdir /etc/nginx/sites-available`  
 - Folder of sites taken into account by nginx.  
 `mkdir /etc/nginx/sites-enabled`  
+- Folder poweradmin logs.  
+`mkdir /var/log/nginx/poweradmin`  
   
 - Configure nginx.conf.  
   
@@ -449,7 +451,7 @@ Be careful,only the subnets `127.0.0.1  , 192.168.90.41/32 and 192.168.80.0/24` 
 Edit poweradmin.conf.  
 `vi /etc/nginx/sites-available/poweradmin.conf`  
 ```  
- server {  
+server {  
 #Listen 80  
          listen       80;  
   
@@ -491,7 +493,7 @@ server {
   
   
 # Be careful,only the subnets below are allowed.  
-# restrictions access  powereadmin  
+# restrictions access  poweradmin  
   
          location /  {  
          try_files $uri $uri/ /poweradmin/index.php?$args;  
