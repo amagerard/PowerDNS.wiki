@@ -57,7 +57,7 @@ This file is consulted before access to the internet.
  networking=yes  
  HOSTNAME=dns1.ol26modk.com  
 ```  
-Change Network.  
+Modify the Network.  
 Example:  
 IP: 192.168.90.41/24  
 Gateway: 192.168.90.254  
